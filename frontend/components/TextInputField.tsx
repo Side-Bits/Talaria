@@ -35,12 +35,12 @@ export type FormInputAction = {
 
 function renderIcon(icon: FormInputIcon, color: string) {
   if (typeof icon === "string") {
-    return <Ionicons name={icon} size={20} color={color} />;
+    return <Ionicons name={icon} size={15} color={color} />;
   }
 
   if (typeof icon === "function") {
     const Icon = icon;
-    return <Icon color={color} size={20} />;
+    return <Icon color={color} size={15} />;
   }
 
   return icon;
@@ -240,13 +240,19 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
 
 const styles = StyleSheet.create({
   container: {
+    position: 'relative',
     width: "100%",
     marginBottom: 12,
+    paddingVertical: 8
   },
   label: {
+    zIndex: 9,
+    left: 12,
+    top: -1,
+    position: 'absolute',
+    paddingHorizontal: 8,
+    backgroundColor: Colors.light.background,
     fontSize: 12,
-    lineHeight: 16,
-    marginBottom: 6,
   },
   /*requiredLabel: {
     fontWeight: "700",

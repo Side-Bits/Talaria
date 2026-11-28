@@ -26,7 +26,7 @@ export function AppLayout({ footer }: { footer: ReactNode }) {
           backgroundColor: "#FFF",
         }}
       >
-        {Platform.OS === "web" && (
+        {/*{Platform.OS === "web" && (
           <View
             style={{
               position: "absolute",
@@ -36,7 +36,7 @@ export function AppLayout({ footer }: { footer: ReactNode }) {
               backgroundColor: "#f2ffeb92",
             }}
           />
-        )}
+        )}*/}
         {/*<View style={{ position: 'absolute', left: 0, bottom: 50, width: 50, height: 200, backgroundColor: "#e6e6e692" }} />*/}
         <View
           style={{

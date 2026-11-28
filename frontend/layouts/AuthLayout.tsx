@@ -27,7 +27,7 @@ export function AuthLayout() {
           backgroundColor: "#FFF",
         }}
       >
-        {Platform.OS === "web" && (
+        {/*{Platform.OS === "web" && (
           <View
             style={{
               position: "absolute",
@@ -37,7 +37,7 @@ export function AuthLayout() {
               backgroundColor: "#f2ffeb92",
             }}
           />
-        )}
+        )}*/}
         <View
           style={{
             flex: 1,
