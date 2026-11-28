@@ -22,8 +22,8 @@ export function FooterActions({
         leadingIcon={() => (
           <Ionicons
             name="close-outline"
-            size={20}
-            color={Colors.light.onSurface}
+            size={25}
+            color={Colors.light.navigationInactive}
           />
         )}
       />
