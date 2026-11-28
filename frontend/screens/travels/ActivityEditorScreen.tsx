@@ -104,7 +104,7 @@ export function ActivityEditorScreen() {
                             disabled={isSubmitting}
                         />
                     </View>
-                    <ThemedText type="center" style={{ marginHorizontal: 12, marginTop: 8 }}>to</ThemedText>
+                    <ThemedText type="center" style={{ marginHorizontal: 12, marginBottom: 8 }}>to</ThemedText>
                     <View style={{ flex: 1 }}>
                         <FormDate
                             control={control}
