@@ -1,4 +1,5 @@
 import { Colors } from "@/constants/Colors";
+import { ThemedText } from "@/components/ThemedText";
 import { useThemeColors } from "@/hooks/useThemeColors";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -134,16 +135,17 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
       : focused
         ? colors.primary
         : colors.textMuted;
+    const labelColor = hasError
+      ? colors.error
+      : focused
+        ? colors.primary
+        : colors.textMuted;
     const renderedLabel = (
     <Text
       style={[
         styles.label,
         {
-          color: hasError
-            ? colors.error
-            : focused
-              ? colors.primary
-              : colors.textMuted,
+          color: labelColor,
         },
         /*required && styles.requiredLabel,*/
       ]}
@@ -152,12 +154,16 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
       {required && !readOnly ? " *" : ""}
     </Text>
     );
-
-    return (
-    <View style={[styles.container, containerStyle]}>
-      {labelMode === "static" && renderedLabel}
-
-      <View style={[styles.inputContainer, { borderColor }, controlStyle]}>
+    const usesWebFieldset = Platform.OS === "web" && labelMode === "static";
+    const inputControl = (
+      <View
+        style={[
+          styles.inputContainer,
+          usesWebFieldset && styles.webFieldsetControl,
+          { borderColor },
+          controlStyle,
+        ]}
+      >
         {leadingAction ? (
           <ActionButton
             {...leadingAction}
@@ -225,6 +231,40 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
           />
         )}
       </View>
+    );
+
+    return (
+    <View style={[styles.container, containerStyle]}>
+      {usesWebFieldset ? (
+        <fieldset
+          className="campo"
+          style={{
+            border: `1px solid ${borderColor}`,
+            borderRadius: 8,
+            boxSizing: "border-box",
+            margin: 0,
+            minWidth: 0,
+            padding: 0,
+            width: "100%",
+          }}
+        >
+          <legend style={{ marginLeft: 8, paddingLeft: 4, paddingRight: 4 }}>
+            <ThemedText
+              type="small"
+              style={{ color: labelColor }}
+            >
+              {label}
+              {required && !readOnly ? " *" : ""}
+            </ThemedText>
+          </legend>
+          {inputControl}
+        </fieldset>
+      ) : (
+        <>
+          {labelMode === "static" && renderedLabel}
+          {inputControl}
+        </>
+      )}
 
       {error ? (
         <Text style={[styles.feedback, { color: colors.error }]}>{error}</Text>
@@ -242,13 +282,13 @@ const styles = StyleSheet.create({
   container: {
     position: 'relative',
     width: "100%",
-    marginBottom: 12,
-    paddingVertical: 8
+    marginBottom: 8,
+    paddingVertical: 2
   },
   label: {
     zIndex: 9,
     left: 12,
-    top: -1,
+    top: 0,
     position: 'absolute',
     paddingHorizontal: 8,
     backgroundColor: Colors.light.background,
@@ -258,18 +298,22 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },*/
   inputContainer: {
-    minHeight: 48,
+    minHeight: 32,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 8,
+    paddingBottom: 8,
     flexDirection: "row",
     alignItems: "center",
+  },
+  webFieldsetControl: {
+    borderWidth: 0,
   },
   input: {
     flex: 1,
     minWidth: 0,
     paddingHorizontal: 4,
-    paddingVertical: 10,
+    paddingVertical: 6,
     fontSize: 16,
     outlineStyle: "solid",
     outlineWidth: 0,
@@ -281,13 +325,13 @@ const styles = StyleSheet.create({
   },
   icon: {
     width: 32,
-    minHeight: 44,
+    minHeight: 32,
     alignItems: "center",
     justifyContent: "center",
   },
   action: {
     width: 40,
-    minHeight: 44,
+    minHeight: 32,
     alignItems: "center",
     justifyContent: "center",
   },

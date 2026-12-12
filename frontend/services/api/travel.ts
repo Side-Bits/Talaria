@@ -20,3 +20,16 @@ export function createTravel(travel: Travel) {
 export function deleteTravel(travelId: string) {
 	return api.post(`api/travels/delete/${travelId}`);
 }
+
+export type TravelParticipant = {
+	id_user: number;
+	username: string;
+	image: string;
+};
+
+export function getTravelParticipants(travelId: string, search: string) {
+	return api.post<TravelParticipant[]>(
+		`api/travels/${travelId}/participants`,
+		{ search }
+	);
+}

@@ -18,6 +18,7 @@ import { isImageAsset, setImageBase64, useImagePicker } from '@/scripts/ImageScr
 import type { DocumentPickerAsset } from 'expo-document-picker';
 import { useToast } from '@/hooks/useToast';
 import { useFooterAction } from '@/contexts/footerActionsContext';
+import { PopParticipants } from './components/PopParticipants';
 
 export function setImage(asset: DocumentPickerAsset | null) {
     if (!asset) {
@@ -56,6 +57,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
     const [travel, setTravel] = useState<Travel>();
     const { image, selectImage: pickImage } = useImagePicker();
     const { showToast } = useToast();
+    const [openPop, setOpenPop] = useState(false);
 
     const selectImage = async () => {
         try {
@@ -193,13 +195,14 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
                 <View style={{ width: '100%', marginBottom: 12, }}>
                     <ThemedText type="small" textMuted={true} style={{ marginBottom: 6, width: '100%' }}>People</ThemedText>
                     <Participants
-                        editable={true}
-                        size={40}
+                        onPress={() => setOpenPop(isOpen => !isOpen)}
+                        size={45}
                         data={{}}
                     />
                 </View>
             </ThemedView>
             <View style={{ height: 103, width: '100%' }} />
+            {openPop && <PopParticipants id_travel={travel_id} onClose={() => setOpenPop(false)} />}
         </ThemedView>
     );
 }

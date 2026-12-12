@@ -6,7 +6,6 @@ export function getTravelActivities(travelId: string): Promise<Activity[]> {
 }
 
 export function getTravelActivity(travelId: string, activityId: string): Promise<Activity> {
-
 	return api.get<Activity>(`api/travels/${travelId}/activities/${activityId}`)
 }
 

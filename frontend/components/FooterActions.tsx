@@ -63,12 +63,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.primary,
   },
   back: {
-    width: 55,
-    height: 55,
+    width: 56,
+    height: 56,
     padding: 6,
     gap: 6,
     borderRadius: 50,
     alignItems: "stretch",
     backgroundColor: Colors.light.navigationBackground,
+    borderColor: Colors.light.background
   },
 });

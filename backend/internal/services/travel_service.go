@@ -45,3 +45,7 @@ func (s *TravelService) DeleteTravel(ctx context.Context, travelID int64) error 
 		return repos.Travels.DeleteTravel(ctx, travelID)
 	})
 }
+
+func (s *TravelService) GetTravelParticipants(ctx context.Context, travelID int64, search string) ([]models.TravelParticipant, error) {
+	return s.store.Repos().Travels.GetTravelParticipants(ctx, travelID, search)
+}

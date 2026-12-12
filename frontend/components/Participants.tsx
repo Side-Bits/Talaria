@@ -2,6 +2,7 @@ import { View, StyleSheet, Pressable } from 'react-native';
 import { ThemedView } from './ThemedView';
 import { IconProfile } from './IconProfile';
 import { useSession } from '@/contexts/authContext';
+import { ThemedText } from './ThemedText';
 
 type Participant = {
   id_client: number;
@@ -10,38 +11,45 @@ type Participant = {
 };
 
 type Props = {
-  editable: boolean;
+  onPress?: () => void;
   size: number;
   data: Record<string, Participant>;
+  seeUsernames?: Boolean;
+  seeProfile?: Boolean;
 };
 
-export function Participants({ editable, size, data = {} }: Props) {
+export function Participants({ onPress, size, data = {}, seeUsernames, seeProfile }: Props) {
   // Add user sesion if exist
   const { user } = useSession();
   const participants = [
-    ...(user ? [{ id_client: user.id, username: user.username }] : []),
+    // ...(user ? [{ id_client: user.id, username: user.username }] : []),
     ...Object.values(data).filter((participant) => participant.id_client !== user?.id),
   ];
-  const letter = user?.username ? user.username.charAt(0).toUpperCase() : ' ';
 
   return (
     <ThemedView type='row'>
       {participants.map((participant, i) => (
         <View
           key={participant.id_client}
-          style={[styles.box, { marginLeft: i === 0 ? 0 : -size * 0.25}]}
+          style={[
+            styles.box,
+            seeProfile ? { marginLeft: i === 0 ? 0 : -size * 0.25 } : undefined,
+          ]}
         >
           <IconProfile
             size={size}
-            letter={letter}
+            letter={participant?.username ? participant.username.charAt(0).toUpperCase() : ' '}
           />
+          {seeUsernames && ( <ThemedText type="center" textMuted={true} numberOfLines={1} ellipsizeMode="tail" style={{ maxWidth: 50, paddingHorizontal: 2 }} > @{participant.username} </ThemedText> )}
         </View>
       ))}
-      {editable && (
+      {onPress && (
         <Pressable
           style={[styles.box, { marginLeft: participants.length === 0 ? 0 : -size * 0.25}]}
+          onPress={onPress}
         >
           <IconProfile
+            style={{ paddingBottom: 5 }}
             size={size}
             letter={'+'}
           />

@@ -142,14 +142,14 @@ export function ActivityEditorScreen() {
                     inputStyle={{ minHeight: 80, paddingTop: 4 }}
                     disabled={isSubmitting}
                 />
-                <View style={{ width: '100%', marginBottom: 12, }}>
+                {/*<View style={{ width: '100%', marginBottom: 12, }}>
                     <ThemedText type="small" textMuted={true} style={{ marginBottom: 6, width: '100%' }}>People</ThemedText>
                     <Participants
                         editable={true}
                         size={40}
                         data={{}}
                     />
-                </View>
+                </View>*/}
             </ThemedView>
             <View style={{ height: 103, width: "100%" }} />
         </ThemedView>

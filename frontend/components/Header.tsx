@@ -11,7 +11,6 @@ type Props = {
   button_back: boolean;
   button_notifications?: boolean;
   popover?: Record<string, PopoverItem>;
-
   label: string;
 };
 
@@ -45,7 +44,6 @@ export function Header({
           {haveOptions ? (
             <Pressable
               onPress={() => setOpenMenu(isOpen => !isOpen)}
-              accessibilityRole="button"
               accessibilityState={{ expanded: openMenu }}
             >
               <Ionicons
@@ -58,7 +56,6 @@ export function Header({
           ) : button_notifications ? (
             <Pressable
               onPress={() => setOpenNotifications(isOpen => !isOpen)}
-              accessibilityRole="button"
               accessibilityState={{ expanded: openNotifications }}
             >
               <Ionicons
@@ -113,7 +110,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     borderRadius: 8,
     borderWidth: 1,
-    color: 'Colors.light.onBackground',
+    color: Colors.light.onBackground,
     backgroundColor: Colors.light.background,
     borderColor: Colors.light.border,
   }
