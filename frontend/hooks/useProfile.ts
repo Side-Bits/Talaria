@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-import { getProfile } from "@/services/api/profile";
-import { ProfileData } from "@/types/profile";
+import { getProfile } from '@/services/api/profile';
+import { ProfileData } from '@/types/profile';
 
 type ProfileState =
-  | { status: "loading" }
-  | { status: "error"; error: Error }
-  | { status: "success"; data: ProfileData };
+  | { status: 'loading' }
+  | { status: 'error'; error: Error }
+  | { status: 'success'; data: ProfileData };
 
 export function useProfile() {
-  const [state, setState] = useState<ProfileState>({ status: "loading" });
+  const [state, setState] = useState<ProfileState>({ status: 'loading' });
   const [requestVersion, setRequestVersion] = useState(0);
 
   const retry = useCallback(() => {
-    setState({ status: "loading" });
-    setRequestVersion(version => version + 1);
+    setState({ status: 'loading' });
+    setRequestVersion((version) => version + 1);
   }, []);
 
   useEffect(() => {
@@ -25,13 +25,13 @@ export function useProfile() {
         const data = await getProfile();
         if (ignore) return;
 
-        setState({ status: "success", data });
+        setState({ status: 'success', data });
       } catch (error) {
         if (ignore) return;
 
         setState({
-          status: "error",
-          error: error instanceof Error ? error : new Error("Failed to load profile"),
+          status: 'error',
+          error: error instanceof Error ? error : new Error('Failed to load profile'),
         });
       }
     }

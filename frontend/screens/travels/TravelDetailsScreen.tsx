@@ -23,7 +23,7 @@ export function TravelDetailsScreen() {
 
     if (activeTab === 'undated') {
       return (
-        <ThemedView type='center' style={styles.feedback}>
+        <ThemedView type="center" style={styles.feedback}>
           <ThemedText textMuted={true}>Undated trips aren’t available yet</ThemedText>
         </ThemedView>
       );
@@ -33,32 +33,27 @@ export function TravelDetailsScreen() {
 
     if (trips.length === 0) {
       return (
-        <ThemedView type='center' style={styles.feedback}>
+        <ThemedView type="center" style={styles.feedback}>
           <ThemedText textMuted={true}>
-            {activeTab === 'planned' ?
-              (state.data.Going[0] ? 'Your next trip is waiting' : 'No planned trips yet') :
-              'No completed trips yet'}
+            {activeTab === 'planned'
+              ? state.data.Going[0]
+                ? 'Your next trip is waiting'
+                : 'No planned trips yet'
+              : 'No completed trips yet'}
           </ThemedText>
-          <ThemedText
-            type='link'
-            onPress={() => router.push('/(app)/(editor)/travels/create')}
-          >
+          <ThemedText type="link" onPress={() => router.push('/(app)/(editor)/travels/create')}>
             Create an travel
           </ThemedText>
         </ThemedView>
       );
     }
 
-    return trips.map(travel => <TravelCard key={travel.id} travel={travel} />);
+    return trips.map((travel) => <TravelCard key={travel.id} travel={travel} />);
   }
 
   return (
-    <ThemedView type='left'>
-      <Header
-        button_back={false}
-        button_notifications={true}
-        label="My Trips"
-      />
+    <ThemedView type="left">
+      <Header button_back={false} button_notifications={true} label="My Trips" />
       {state.status === 'loading' ? (
         <View style={styles.feedback}>
           <ActivityIndicator color={Colors.light.primary} />
@@ -73,17 +68,13 @@ export function TravelDetailsScreen() {
       ) : state.data.Going.length === 0 && state.data.Done.length === 0 ? (
         <>
           <ImageGallery />
-          <ThemedView type='center' style={styles.feedback}>
-            <ThemedText type="subtitle">
-              Every journey tells a story
-            </ThemedText>
-            <ThemedText textMuted={true}>
-              Your next adventure starts with a plan
-            </ThemedText>
+          <ThemedView type="center" style={styles.feedback}>
+            <ThemedText type="subtitle">Every journey tells a story</ThemedText>
+            <ThemedText textMuted={true}>Your next adventure starts with a plan</ThemedText>
             <ThemedButton
               title="Create an travel"
               width="auto"
-              size='sm'
+              size="sm"
               onPress={() => router.push('/(app)/(editor)/travels/create')}
             />
           </ThemedView>
@@ -91,22 +82,18 @@ export function TravelDetailsScreen() {
         </>
       ) : (
         <>
-          {nextTravel ? (
-            <HeroTravel travel={nextTravel} />
-          ) : (
-            <View style={styles.emptyHero}></View>
-          )}
+          {nextTravel ? <HeroTravel travel={nextTravel} /> : <View style={styles.emptyHero}></View>}
           <Tabs
             data={{
-              planned: { label: "Planned" },
-              undated: { label: "Undated" },
-              completed: { label: "Completed" }
+              planned: { label: 'Planned' },
+              undated: { label: 'Undated' },
+              completed: { label: 'Completed' },
             }}
             activeTab={activeTab}
             onTabChange={setActiveTab}
             scroll={false}
           />
-          <ThemedView type='left' style={styles.trips}>
+          <ThemedView type="left" style={styles.trips}>
             {renderTrips()}
             <View style={styles.bottomSpacer} />
           </ThemedView>
@@ -125,7 +112,7 @@ const styles = StyleSheet.create({
     height: 200,
     marginBottom: 16,
     borderRadius: 8,
-    backgroundColor: "#fcfcfc",
+    backgroundColor: '#fcfcfc',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,

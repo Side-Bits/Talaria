@@ -9,11 +9,7 @@ type Props = {
 export function IconCategory({ size = 25 }: Props) {
   return (
     <View style={[styles.container, { width: size, height: size }]}>
-      <Ionicons
-        name="chevron-forward-outline"
-        size={size * 0.60}
-        style={styles.icon}
-      />
+      <Ionicons name="chevron-forward-outline" size={size * 0.6} style={styles.icon} />
     </View>
   );
 }

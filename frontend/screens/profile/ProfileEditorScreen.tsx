@@ -5,21 +5,19 @@ import { ThemedView } from '@/components/ThemedView';
 import { Header } from '@/components/Header';
 import { useSession } from '@/contexts/authContext';
 import { IconProfile } from '@/components/IconProfile';
-import { profileSchema } from "@/schemas/profile.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { profileSchema } from '@/schemas/profile.schema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
 import { ApiError } from '@/services/api';
-import { z } from "zod";
+import { z } from 'zod';
 import { FormInput } from '@/components/FormInput';
 import { FormDate } from '@/components/FormDate';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_PROFILE } from '@/types/profile';
 import { getProfile, updateProfile } from '@/services/api/profile';
 import { isImageAsset, setImageBase64, useImagePicker } from '@/scripts/ImageScripts';
 import { useToast } from '@/hooks/useToast';
 import { useFooterAction } from '@/contexts/footerActionsContext';
-import { useCallback, useMemo } from 'react';
-
 
 export function ProfileEditorScreen() {
   const session = useSession();
@@ -38,8 +36,8 @@ export function ProfileEditorScreen() {
     formState: { isSubmitting },
   } = useForm<z.input<typeof profileSchema>>({
     resolver: zodResolver(profileSchema),
-    mode: "onSubmit",
-    reValidateMode: "onSubmit",
+    mode: 'onSubmit',
+    reValidateMode: 'onSubmit',
     shouldFocusError: true,
     defaultValues: DEFAULT_PROFILE,
   });
@@ -61,10 +59,7 @@ export function ProfileEditorScreen() {
         return;
       }
 
-      const base64 = await setImageBase64(
-        asset.uri,
-        Dimensions.get('window').width
-      );
+      const base64 = await setImageBase64(asset.uri, Dimensions.get('window').width);
 
       setImage(base64);
       setValue('image', base64);
@@ -77,32 +72,27 @@ export function ProfileEditorScreen() {
     }
   };
 
-  const handleProfile = useCallback(async (credentials: z.output<typeof profileSchema>) => {
-    try {
-      if (!user) {
-        throw new Error("User information is unavailable");
+  const handleProfile = useCallback(
+    async (credentials: z.output<typeof profileSchema>) => {
+      try {
+        if (!user) {
+          throw new Error('User information is unavailable');
+        }
+
+        await updateProfile({ ...DEFAULT_PROFILE, ...credentials, id: user.id });
+        router.back();
+      } catch (error) {
+        Alert.alert('Error', error instanceof ApiError ? error.message : 'Something went wrong');
       }
-
-      await updateProfile({ ...DEFAULT_PROFILE, ...credentials, id: user.id });
-      router.back();
-    } catch (error) {
-      Alert.alert(
-        "Error",
-        error instanceof ApiError
-          ? error.message
-          : "Something went wrong",
-      );
-    }
-  }, [user]);
-
-  const submitProfile = useMemo(
-    () => handleSubmit(handleProfile),
-    [handleSubmit, handleProfile],
+    },
+    [user],
   );
 
+  const submitProfile = useMemo(() => handleSubmit(handleProfile), [handleSubmit, handleProfile]);
+
   useFooterAction({
-    title: "Edit",
-    id: "buttonEdit",
+    title: 'Edit',
+    id: 'buttonEdit',
     onPress: submitProfile,
     disabled: isSubmitting,
     loading: isSubmitting,
@@ -111,7 +101,7 @@ export function ProfileEditorScreen() {
   useEffect(() => {
     if (user) {
       getProfile()
-        .then(data => {
+        .then((data) => {
           setImage(data.image ?? undefined);
           reset({
             ...DEFAULT_PROFILE,
@@ -121,7 +111,7 @@ export function ProfileEditorScreen() {
             email: user.email,
           });
         })
-        .catch(e => {
+        .catch((e) => {
           console.error(e);
           Alert.alert('Error', 'Failed to fetch profile');
         });
@@ -129,19 +119,12 @@ export function ProfileEditorScreen() {
   }, [user, reset]);
 
   return (
-    <ThemedView type='left'>
-      <Header
-        button_back={true}
-        label='Edit Profile'
-      />
-      <ThemedView type='left' style={{ width: '100%' }}>
-        <ThemedView type='left' margin={16} style={{ alignItems: 'center' }}>
+    <ThemedView type="left">
+      <Header button_back={true} label="Edit Profile" />
+      <ThemedView type="left">
+        <ThemedView type="left" style={{ alignItems: 'center', marginBottom: 16 }}>
           <Pressable onPress={selectImage}>
-            <IconProfile
-              size={80}
-              letter={letter}
-              image={image}
-            />
+            <IconProfile size={80} letter={letter} image={image} />
           </Pressable>
         </ThemedView>
         <FormInput
@@ -219,7 +202,7 @@ export function ProfileEditorScreen() {
           disabled={isSubmitting}
         />
       </ThemedView>
-      <View style={{ height: 100, width: "100%" }} />
+      <View style={{ height: 100, width: '100%' }} />
     </ThemedView>
   );
 }

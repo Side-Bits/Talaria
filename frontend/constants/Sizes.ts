@@ -2,7 +2,7 @@ export const Text = {
   title: 26,
   subtitle: 22,
   dafault: 10,
-  small: 8
+  small: 8,
 };
 
 export const Separations = {

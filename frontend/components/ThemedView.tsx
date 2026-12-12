@@ -1,32 +1,25 @@
-import { View, StyleSheet, ViewProps } from 'react-native';
+import { View, StyleSheet, ViewProps, ViewStyle } from 'react-native';
+
+type Preset =
+  | 'center'
+  | 'left'
+  | 'right'
+  | 'align'
+  | 'column'
+  | 'list'
+  | 'container'
+  | 'box'
+  | 'between'
+  | 'middle'
+  | 'row'
+  | 'gap';
 
 type Props = ViewProps & {
-  type: 'center' | 'left' | 'right' | 'align' | 'column' | 'list' | 'container' | 'box' | 'between' | 'middle' | 'row' | 'gap';
-  margin?: number;
+  type?: Preset;
 };
 
-export function ThemedView({ type, margin, style, ...rest }: Props) {
-  return (
-    <View
-      style={[
-        type === 'center' ? styles.center : undefined,
-        type === 'left' ? styles.left : undefined,
-        type === 'right' ? styles.right : undefined,
-        type === 'align' ? styles.align : undefined,
-        type === 'column' ? styles.column : undefined,
-        type === 'list' ? styles.list : undefined,
-        type === 'container' ? styles.container : undefined,
-        type === 'box' ? styles.box : undefined,
-        type === 'between' ? styles.between : undefined,
-        type === 'middle' ? styles.middle : undefined,
-        type === 'row' ? styles.row : undefined,
-        type === 'gap' ? styles.gap : undefined,
-        margin !== undefined ? { marginBottom: margin } : undefined,
-        style
-      ]}
-      {...rest}
-    />
-  );
+export function ThemedView({ type, style, ...rest }: Props) {
+  return <View style={[type ? styles[type!] : undefined, style]} {...rest} />;
 }
 
 const styles = StyleSheet.create({
@@ -65,8 +58,8 @@ const styles = StyleSheet.create({
   },
   between: {
     width: '100%',
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
   },
   middle: {
@@ -82,5 +75,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-  }
-});
+  },
+}) satisfies Record<Preset, ViewStyle>;

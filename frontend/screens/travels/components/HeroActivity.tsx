@@ -9,7 +9,7 @@ type Props = {
 
 export function HeroActivity({ image }: Props) {
   return (
-    <ThemedView type='left' style={styles.conteiner}>
+    <ThemedView type="left" style={styles.conteiner}>
       {image ? (
         <ImageBackground
           source={{ uri: getImageBase64(image) }}
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     borderWidth: 1,
     borderColor: Colors.light.border,
-    backgroundColor: '#FCFCFC'
+    backgroundColor: '#FCFCFC',
   },
   banner: {
     width: '100%',

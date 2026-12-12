@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { ScrollView } from "react-native";
+import { ReactNode } from 'react';
+import { ScrollView } from 'react-native';
 
 type Props = {
   children: ReactNode;
@@ -8,7 +8,7 @@ type Props = {
 export function AppScreen({ children }: Props) {
   return (
     <ScrollView
-      style={{ flex: 1, width: "100%", maxWidth: 500, alignSelf: "center" }}
+      style={{ flex: 1, width: '100%', maxWidth: 500, alignSelf: 'center' }}
       contentContainerStyle={{
         flexGrow: 1,
         paddingHorizontal: 16,
