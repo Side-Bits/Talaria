@@ -16,13 +16,17 @@ export function ErrorCard({ title, description, image, onPress }: Props) {
         <View style={styles.imageContainer}>
           <Image source={image} style={styles.image} />
         </View>
-        <ThemedText type='title' style={{ width: '100%', textAlign: 'center' }}>{title}</ThemedText>
-        <ThemedText type='subtitle' style={{ width: '100%', textAlign: 'center' }}>{description}</ThemedText>
+        <ThemedText type="title" style={{ width: '100%', textAlign: 'center' }}>
+          {title}
+        </ThemedText>
+        <ThemedText type="subtitle" style={{ width: '100%', textAlign: 'center' }}>
+          {description}
+        </ThemedText>
         <ThemedButton
           title="Try again"
           onPress={onPress}
-          width='auto'
-          size='sm'
+          width="auto"
+          size="sm"
           buttonStyle={styles.button}
         />
       </View>

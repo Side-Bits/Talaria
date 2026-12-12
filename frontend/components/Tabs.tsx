@@ -1,7 +1,7 @@
-import { ScrollView, StyleSheet, View } from "react-native";
-import { ThemedText } from "./ThemedText";
-import { ThemedView } from "./ThemedView";
-import { Colors } from "@/constants/Colors";
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { ThemedText } from './ThemedText';
+import { ThemedView } from './ThemedView';
+import { Colors } from '@/constants/Colors';
 
 type Tab = {
   label: string;
@@ -22,20 +22,11 @@ export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
     <ThemedView
       type="center"
       key={key}
-      style={
-        scroll
-          ? hasMoreThanFourTabs
-            ? styles.scrollTab
-            : styles.flexTab
-          : undefined
-      }
+      style={scroll ? (hasMoreThanFourTabs ? styles.scrollTab : styles.flexTab) : undefined}
     >
       <ThemedText
         type="center"
-        style={[
-          styles.text,
-          activeTab === key ? styles.active : undefined,
-        ]}
+        style={[styles.text, activeTab === key ? styles.active : undefined]}
         onPress={() => {
           onTabChange(key);
           tab.onPress?.();
@@ -68,7 +59,7 @@ export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
 
 const styles = StyleSheet.create({
   tabs: {
-    width: "100%",
+    width: '100%',
     height: 44,
     maxHeight: 44,
     padding: 6,
@@ -85,7 +76,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: 4,
   },
   flexTab: {
@@ -94,16 +85,16 @@ const styles = StyleSheet.create({
   },
   scrollTab: {
     flex: 0,
-    width: "24%",
+    width: '24%',
     minWidth: 80,
   },
   text: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     padding: 8,
     borderRadius: 12,
     color: Colors.light.navigationInactive,
-    textAlignVertical: "center",
+    textAlignVertical: 'center',
   },
   active: {
     backgroundColor: Colors.light.navigationActive,

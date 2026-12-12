@@ -1,16 +1,16 @@
-import { ThemedText } from "@/components/ThemedText";
-import { ThemedView } from "@/components/ThemedView";
-import { ThemedButton } from "@/components/ThemedButton";
-import { router } from "expo-router";
-import { ThemedCheckbox } from "@/components/ThemedCheckbox";
-import { Alert, StyleSheet, Image, Platform } from "react-native";
-import { useSession } from "@/contexts/authContext";
-import { FormInput } from "@/components/FormInput";
-import { signUpSchema } from "@/schemas/auth.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { ApiError } from "@/services/api";
+import { ThemedText } from '@/components/ThemedText';
+import { ThemedView } from '@/components/ThemedView';
+import { ThemedButton } from '@/components/ThemedButton';
+import { router } from 'expo-router';
+import { ThemedCheckbox } from '@/components/ThemedCheckbox';
+import { Alert, StyleSheet, Image, Platform } from 'react-native';
+import { useSession } from '@/contexts/authContext';
+import { FormInput } from '@/components/FormInput';
+import { signUpSchema } from '@/schemas/auth.schema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { ApiError } from '@/services/api';
 
 export function SignUpScreen() {
   const { signUp } = useSession();
@@ -22,14 +22,14 @@ export function SignUpScreen() {
     formState: { isSubmitting },
   } = useForm<z.input<typeof signUpSchema>>({
     resolver: zodResolver(signUpSchema),
-    mode: "onSubmit",
-    reValidateMode: "onSubmit",
+    mode: 'onSubmit',
+    reValidateMode: 'onSubmit',
     shouldFocusError: true,
     defaultValues: {
-      username: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
+      username: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
     },
   });
 
@@ -41,10 +41,7 @@ export function SignUpScreen() {
         password: credentials.password,
       });
     } catch (error) {
-      Alert.alert(
-        "Error",
-        error instanceof ApiError ? error.message : "Something went wrong",
-      );
+      Alert.alert('Error', error instanceof ApiError ? error.message : 'Something went wrong');
     }
   };
 
@@ -53,7 +50,7 @@ export function SignUpScreen() {
       <ThemedView type="column" style={styles.form}>
         <ThemedView type="center" style={{ maxHeight: 100 }}>
           <Image
-            source={require("../../assets/images/favicon.png")}
+            source={require('../../assets/images/favicon.png')}
             style={{ width: 100, height: 100 }}
           />
         </ThemedView>
@@ -67,7 +64,7 @@ export function SignUpScreen() {
           label="Username"
           name="username"
           required
-          leadingIcon={"person-outline"}
+          leadingIcon={'person-outline'}
           disabled={isSubmitting}
         />
 
@@ -78,7 +75,7 @@ export function SignUpScreen() {
           type="email"
           name="email"
           required
-          leadingIcon={"mail-outline"}
+          leadingIcon={'mail-outline'}
           disabled={isSubmitting}
         />
 
@@ -89,7 +86,7 @@ export function SignUpScreen() {
           name="password"
           type="password"
           required
-          leadingIcon={"key-outline"}
+          leadingIcon={'key-outline'}
           disabled={isSubmitting}
         />
 
@@ -100,23 +97,17 @@ export function SignUpScreen() {
           name="confirmPassword"
           type="password"
           required
-          leadingIcon={"key-outline"}
+          leadingIcon={'key-outline'}
           disabled={isSubmitting}
         />
 
         <ThemedView type="gap" style={styles.terms}>
           <ThemedCheckbox label="I agree to the" />
-          <ThemedText
-            type="link"
-            onPress={() => router.push("/(auth)/terms")}
-          >
+          <ThemedText type="link" onPress={() => router.push('/(auth)/terms')}>
             Terms
           </ThemedText>
           <ThemedText>and</ThemedText>
-          <ThemedText
-            type="link"
-            onPress={() => router.push("/(auth)/privacy")}
-          >
+          <ThemedText type="link" onPress={() => router.push('/(auth)/privacy')}>
             Privacy Policy
           </ThemedText>
         </ThemedView>
@@ -132,11 +123,8 @@ export function SignUpScreen() {
         </ThemedView>
         <ThemedButton title='Continue with Google' buttonStyle={{ backgroundColor: '#FAFAFA' }} textStyle={{ color: Colors.light.onSurface }} onPress={() => console.log('Continue with Google')} /> */}
         <ThemedText style={styles.authPrompt}>
-          Already have an account?{" "}
-          <ThemedText
-            type="link"
-            onPress={() => router.replace("/(auth)/sign-in")}
-          >
+          Already have an account?{' '}
+          <ThemedText type="link" onPress={() => router.replace('/(auth)/sign-in')}>
             Sign in
           </ThemedText>
         </ThemedText>
@@ -150,18 +138,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   form: {
-    width: "100%",
+    width: '100%',
     maxWidth: 400,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
   title: {
-    width: "100%",
-    textAlign: "center",
+    width: '100%',
+    textAlign: 'center',
     marginBottom: 16,
   },
   terms: {
     marginBottom: 16,
-    flexWrap: "wrap",
+    flexWrap: 'wrap',
   },
   authPrompt: {
     marginTop: 16,

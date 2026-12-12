@@ -1,16 +1,16 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useEffect } from "react";
+import { Ionicons } from '@expo/vector-icons';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
 import Animated, {
   cancelAnimation,
   Easing,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from "react-native-reanimated";
+} from 'react-native-reanimated';
 
-import { Colors } from "@/constants/Colors";
-import type { Toast, ToastVariant } from "@/domain/toast";
+import { Colors } from '@/constants/Colors';
+import type { Toast, ToastVariant } from '@/domain/toast';
 
 interface ToastNotificationProps {
   toast: Toast;
@@ -18,16 +18,13 @@ interface ToastNotificationProps {
 }
 
 const icons = {
-  success: "checkmark-circle-outline",
-  error: "close-circle-outline",
-  warning: "warning-outline",
-  info: "information-circle-outline",
+  success: 'checkmark-circle-outline',
+  error: 'close-circle-outline',
+  warning: 'warning-outline',
+  info: 'information-circle-outline',
 } as const satisfies Record<ToastVariant, keyof typeof Ionicons.glyphMap>;
 
-export function ToastNotification({
-  toast,
-  onDismiss,
-}: ToastNotificationProps) {
+export function ToastNotification({ toast, onDismiss }: ToastNotificationProps) {
   const color = Colors.light[toast.variant];
 
   return (
@@ -43,20 +40,12 @@ export function ToastNotification({
       >
         <Ionicons name="close" size={20} color={Colors.light.onSurface} />
       </Pressable>
-      {toast.duration > 0 && (
-        <ToastProgressBar duration={toast.duration} color={color} />
-      )}
+      {toast.duration > 0 && <ToastProgressBar duration={toast.duration} color={color} />}
     </View>
   );
 }
 
-function ToastProgressBar({
-  duration,
-  color,
-}: {
-  duration: number;
-  color: string;
-}) {
+function ToastProgressBar({ duration, color }: { duration: number; color: string }) {
   const remaining = useSharedValue(100);
   const animatedStyle = useAnimatedStyle(() => ({
     width: `${remaining.value}%`,
@@ -74,19 +63,17 @@ function ToastProgressBar({
       pointerEvents="none"
       style={[styles.progressTrack, { backgroundColor: `${color}33` }]} // 33 al color posa transparencia
     >
-      <Animated.View
-        style={[styles.progressFill, { backgroundColor: color }, animatedStyle]}
-      />
+      <Animated.View style={[styles.progressFill, { backgroundColor: color }, animatedStyle]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    width: "100%",
+    width: '100%',
     maxWidth: 500,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 12,
     padding: 12,
     borderRadius: 12,
@@ -94,27 +81,27 @@ const styles = StyleSheet.create({
     borderColor: Colors.light.border,
     backgroundColor: Colors.light.surface,
     elevation: 6,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   content: { flex: 1, gap: 4 },
-  title: { color: Colors.light.onSurface, fontSize: 14, fontWeight: "600" },
+  title: { color: Colors.light.onSurface, fontSize: 14, fontWeight: '600' },
   message: { color: Colors.light.onSurface, fontSize: 14, lineHeight: 20 },
   close: {
     minWidth: 44,
     minHeight: 44,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   pressed: { opacity: 0.6 },
   progressTrack: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
     height: 4,
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
-  progressFill: { height: "100%" },
+  progressFill: { height: '100%' },
 });

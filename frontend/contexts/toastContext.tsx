@@ -1,4 +1,12 @@
-import { createContext, useCallback, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PropsWithChildren,
+} from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,7 +32,7 @@ export function ToastProvider({ children }: PropsWithChildren) {
 
     const timeout = setTimeout(() => {
       // An expiring notification must never dismiss a newer one.
-      setToast(current => current?.id === toast.id ? null : current);
+      setToast((current) => (current?.id === toast.id ? null : current));
     }, toast.duration);
 
     return () => clearTimeout(timeout);

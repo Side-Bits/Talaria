@@ -74,7 +74,7 @@ export const Colors = {
     onWarning: '#2A0F0D',
     info: '#8FB3FF',
     onInfo: '#2A0F0D',
-  }
+  },
 } as const;
 
 export type ThemeColors = typeof Colors.light;

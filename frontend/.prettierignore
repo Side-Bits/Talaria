@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Expo / build output
+.expo/
+dist/
+web-build/
+android/
+ios/
+.expo-shared/
+
+# Generated types
+expo-env.d.ts
+
+# Lockfiles (generated)
+package-lock.json

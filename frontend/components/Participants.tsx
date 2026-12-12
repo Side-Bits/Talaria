@@ -25,26 +25,20 @@ export function Participants({ editable, size, data = {} }: Props) {
   const letter = user?.username ? user.username.charAt(0).toUpperCase() : ' ';
 
   return (
-    <ThemedView type='row'>
+    <ThemedView type="row">
       {participants.map((participant, i) => (
         <View
           key={participant.id_client}
-          style={[styles.box, { marginLeft: i === 0 ? 0 : -size * 0.25}]}
+          style={[styles.box, { marginLeft: i === 0 ? 0 : -size * 0.25 }]}
         >
-          <IconProfile
-            size={size}
-            letter={letter}
-          />
+          <IconProfile size={size} letter={letter} />
         </View>
       ))}
       {editable && (
         <Pressable
-          style={[styles.box, { marginLeft: participants.length === 0 ? 0 : -size * 0.25}]}
+          style={[styles.box, { marginLeft: participants.length === 0 ? 0 : -size * 0.25 }]}
         >
-          <IconProfile
-            size={size}
-            letter={'+'}
-          />
+          <IconProfile size={size} letter={'+'} />
         </Pressable>
       )}
     </ThemedView>
@@ -56,5 +50,5 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
-  }
+  },
 });

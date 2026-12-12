@@ -28,5 +28,5 @@ const styles = StyleSheet.create({
   },
   transparent: {
     height: 1,
-  }
+  },
 });

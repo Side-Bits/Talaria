@@ -1,20 +1,20 @@
-import React, { useState } from "react";
-import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
-import { ThemedView } from "@/components/ThemedView";
-import { ThemedText } from "@/components/ThemedText";
-import { router, useLocalSearchParams } from "expo-router";
-import { Header } from "@/components/Header";
-import { Tabs } from "@/components/Tabs";
-import { HeroActivity } from "./components/HeroActivity";
-import { ActivityCard } from "./components/ActivityCard";
-import { Participants } from "@/components/Participants";
-import { deleteTravel } from "@/services/api/travel";
-import { formatDate, formatTravelDates } from "@/scripts/DataScripts";
-import { ErrorCard } from "@/components/ErrorCard";
-import { ThemedButton } from "@/components/ThemedButton";
-import { Colors } from "@/constants/Colors";
-import { useActivities } from "@/hooks/useActivities";
-import { useTravel } from "@/hooks/useTravel";
+import React, { useState } from 'react';
+import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+import { ThemedView } from '@/components/ThemedView';
+import { ThemedText } from '@/components/ThemedText';
+import { router, useLocalSearchParams } from 'expo-router';
+import { Header } from '@/components/Header';
+import { Tabs } from '@/components/Tabs';
+import { HeroActivity } from './components/HeroActivity';
+import { ActivityCard } from './components/ActivityCard';
+import { Participants } from '@/components/Participants';
+import { deleteTravel } from '@/services/api/travel';
+import { formatDate, formatTravelDates } from '@/scripts/DataScripts';
+import { ErrorCard } from '@/components/ErrorCard';
+import { ThemedButton } from '@/components/ThemedButton';
+import { Colors } from '@/constants/Colors';
+import { useActivities } from '@/hooks/useActivities';
+import { useTravel } from '@/hooks/useTravel';
 
 export function ActivitiesDetailsScreen() {
   const { travel_id, name } = useLocalSearchParams();
@@ -28,11 +28,12 @@ export function ActivitiesDetailsScreen() {
   const travelDate = travel ? formatTravelDates(travel.start_date, travel.end_date) : '';
   const activity = activitiesState.status === 'success' ? activitiesState.data : [];
   const isLoading = activitiesState.status === 'loading' || travelState.status === 'loading';
-  const loadError = activitiesState.status === 'error'
-    ? activitiesState.error
-    : travelState.status === 'error'
-      ? travelState.error
-      : undefined;
+  const loadError =
+    activitiesState.status === 'error'
+      ? activitiesState.error
+      : travelState.status === 'error'
+        ? travelState.error
+        : undefined;
 
   const retry = () => {
     if (activitiesState.status === 'error') retryActivities();
@@ -43,9 +44,9 @@ export function ActivitiesDetailsScreen() {
     if (!travelId) return;
 
     router.push({
-      pathname: "/(app)/(editor)/travels/[travel_id]/activities/create",
+      pathname: '/(app)/(editor)/travels/[travel_id]/activities/create',
       params: {
-        travel_id: travelId
+        travel_id: travelId,
       },
     });
   };
@@ -55,9 +56,7 @@ export function ActivitiesDetailsScreen() {
     .sort((a, b) => a - b);
 
   const dayTabs = Object.fromEntries(
-    uniqueDays.map((day) => [
-      `day-${day}`, { label: `Day ${day}`, onPress: () => setDay(day) },
-    ]),
+    uniqueDays.map((day) => [`day-${day}`, { label: `Day ${day}`, onPress: () => setDay(day) }]),
   );
 
   const handleTravel = async () => {
@@ -65,9 +64,9 @@ export function ActivitiesDetailsScreen() {
       await deleteTravel(travelId);
       router.back();
     } catch {
-      Alert.alert("Error", "Invalid credentials");
+      Alert.alert('Error', 'Invalid credentials');
     }
-  }
+  };
 
   return (
     <ThemedView type="left" style={{ marginBottom: 64 }}>
@@ -79,7 +78,7 @@ export function ActivitiesDetailsScreen() {
             option: 'Delete trip',
             color: 'red',
             onclick: () => handleTravel(),
-          }
+          },
         }}
         label={travelName ?? ' '}
       />
@@ -97,13 +96,9 @@ export function ActivitiesDetailsScreen() {
       ) : (
         <>
           <HeroActivity image={travel?.image} />
-          <ThemedView type='between' style={{ marginBottom: 8 }}>
+          <ThemedView type="between" style={{ marginBottom: 8 }}>
             <ThemedText>{travelDate}</ThemedText>
-            <Participants
-              editable={false}
-              size={25}
-              data={{}}
-            />
+            <Participants editable={false} size={25} data={{}} />
           </ThemedView>
           <ThemedText textMuted={true} style={styles.description}>
             {travel?.description}
@@ -112,7 +107,7 @@ export function ActivitiesDetailsScreen() {
             uniqueDays.length > 1 && (
               <Tabs
                 data={{
-                  all: { label: "All", onPress: () => setDay(0) },
+                  all: { label: 'All', onPress: () => setDay(0) },
                   ...dayTabs,
                 }}
                 activeTab={activeTab}
@@ -121,10 +116,8 @@ export function ActivitiesDetailsScreen() {
               />
             )
           ) : (
-            <ThemedView type='center' style={styles.feedback}>
-              <ThemedText type="subtitle">
-                Start your itinerary
-              </ThemedText>
+            <ThemedView type="center" style={styles.feedback}>
+              <ThemedText type="subtitle">Start your itinerary</ThemedText>
               <ThemedText textMuted={true}>
                 Add your first activity to start planning your trip
               </ThemedText>
@@ -137,18 +130,21 @@ export function ActivitiesDetailsScreen() {
             </ThemedView>
           )}
           <ThemedView type="left">
-            {activity.filter((item) => day === 0 || item.day === day).map((item, i, arr) => (
-              <React.Fragment key={item.id}>
-                {uniqueDays.length > 1 &&
-                  item.start_date.slice(0, 10) !== arr[i - 1]?.start_date.slice(0, 10) && (
-                    <ThemedText type="underlined" style={{ marginLeft: 60 }}>{formatDate(item.start_date)}</ThemedText>
-                  )
-                }
-                <ActivityCard activity={item} />
-              </React.Fragment>
-            ))}
+            {activity
+              .filter((item) => day === 0 || item.day === day)
+              .map((item, i, arr) => (
+                <React.Fragment key={item.id}>
+                  {uniqueDays.length > 1 &&
+                    item.start_date.slice(0, 10) !== arr[i - 1]?.start_date.slice(0, 10) && (
+                      <ThemedText type="underlined" style={{ marginLeft: 60 }}>
+                        {formatDate(item.start_date)}
+                      </ThemedText>
+                    )}
+                  <ActivityCard activity={item} />
+                </React.Fragment>
+              ))}
           </ThemedView>
-          <View style={{ height: 30, width: "100%" }} />
+          <View style={{ height: 30, width: '100%' }} />
         </>
       )}
     </ThemedView>
@@ -157,7 +153,7 @@ export function ActivitiesDetailsScreen() {
 
 const styles = StyleSheet.create({
   description: {
-    marginBottom: 16
+    marginBottom: 16,
   },
   feedback: {
     width: '100%',

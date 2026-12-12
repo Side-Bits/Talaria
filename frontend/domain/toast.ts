@@ -30,8 +30,6 @@ export function createToast(options: ToastOptions, id: number): Toast {
     message: options.message,
     title: options.title,
     variant: options.variant ?? 'info',
-    duration: Number.isFinite(duration) && duration >= 0
-      ? duration
-      : DEFAULT_TOAST_DURATION,
+    duration: Number.isFinite(duration) && duration >= 0 ? duration : DEFAULT_TOAST_DURATION,
   };
 }

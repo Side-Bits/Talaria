@@ -1,12 +1,7 @@
-import { Colors } from "@/constants/Colors";
-import { useThemeColors } from "@/hooks/useThemeColors";
-import { Ionicons } from "@expo/vector-icons";
-import {
-  forwardRef,
-  useState,
-  type ComponentType,
-  type ReactElement,
-} from "react";
+import { Colors } from '@/constants/Colors';
+import { useThemeColors } from '@/hooks/useThemeColors';
+import { Ionicons } from '@expo/vector-icons';
+import { forwardRef, useState, type ComponentType, type ReactElement } from 'react';
 import {
   StyleProp,
   TextStyle,
@@ -18,11 +13,11 @@ import {
   TextInput,
   Pressable,
   Platform,
-} from "react-native";
+} from 'react-native';
 
-export type FormInputType = "text" | "email" | "password";
-export type FormInputLabelMode = "static" | "floating" | "placeholder";
-export type FormInputIconName = React.ComponentProps<typeof Ionicons>["name"];
+export type FormInputType = 'text' | 'email' | 'password';
+export type FormInputLabelMode = 'static' | 'floating' | 'placeholder';
+export type FormInputIconName = React.ComponentProps<typeof Ionicons>['name'];
 export type FormInputIconProps = { color: string; size: number };
 export type FormInputIcon = FormInputIconName | ReactElement | ComponentType<FormInputIconProps>;
 
@@ -34,11 +29,11 @@ export type FormInputAction = {
 };
 
 function renderIcon(icon: FormInputIcon, color: string) {
-  if (typeof icon === "string") {
+  if (typeof icon === 'string') {
     return <Ionicons name={icon} size={15} color={color} />;
   }
 
-  if (typeof icon === "function") {
+  if (typeof icon === 'function') {
     const Icon = icon;
     return <Icon color={color} size={15} />;
   }
@@ -49,8 +44,7 @@ function renderIcon(icon: FormInputIcon, color: string) {
 function ActionButton({ icon, onPress, disabled, color }: FormInputAction) {
   const preserveWebFocus = Platform.select({
     web: {
-      onMouseDown: (event: { preventDefault: () => void }) =>
-        event.preventDefault(),
+      onMouseDown: (event: { preventDefault: () => void }) => event.preventDefault(),
     },
   });
 
@@ -86,94 +80,75 @@ export type TextInputFieldProps = {
   trailingAction?: FormInputAction;
 } & TextInputProps;
 
-export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
-  function TextInputField(
-    {
-      containerStyle,
-      controlStyle,
-      clearable = false,
-      disabled = false,
-      error,
-      helperText,
-      inputStyle,
-      label,
-      labelMode = "static",
-      leadingAction,
-      leadingIcon,
-      placeholder,
-      placeholderTextColor,
-      readOnly = false,
-      required,
-      trailingAction,
-      trailingIcon,
-      type = "text",
-      value,
-      onBlur,
-      onChangeText,
-      onFocus,
-      ...inputProps
-    },
-    ref,
-  ) {
-    const colors = useThemeColors();
-    const [focused, setFocused] = useState(false);
+export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(function TextInputField(
+  {
+    containerStyle,
+    controlStyle,
+    clearable = false,
+    disabled = false,
+    error,
+    helperText,
+    inputStyle,
+    label,
+    labelMode = 'static',
+    leadingAction,
+    leadingIcon,
+    placeholder,
+    placeholderTextColor,
+    readOnly = false,
+    required,
+    trailingAction,
+    trailingIcon,
+    type = 'text',
+    value,
+    onBlur,
+    onChangeText,
+    onFocus,
+    ...inputProps
+  },
+  ref,
+) {
+  const colors = useThemeColors();
+  const [focused, setFocused] = useState(false);
 
-    const hasValue = Boolean(value);
+  const hasValue = Boolean(value);
 
-    const isPassword = type === "password";
-    const [passwordVisible, setPasswordVisible] = useState(false);
+  const isPassword = type === 'password';
+  const [passwordVisible, setPasswordVisible] = useState(false);
 
-    const hasError = Boolean(error);
-    const borderColor = hasError
-      ? colors.error
-      : focused
-        ? colors.primary
-        : Colors.light.border;
-    const accentColor = hasError
-      ? colors.error
-      : focused
-        ? colors.primary
-        : colors.textMuted;
-    const renderedLabel = (
+  const hasError = Boolean(error);
+  const borderColor = hasError ? colors.error : focused ? colors.primary : Colors.light.border;
+  const accentColor = hasError ? colors.error : focused ? colors.primary : colors.textMuted;
+  const renderedLabel = (
     <Text
       style={[
         styles.label,
         {
-          color: hasError
-            ? colors.error
-            : focused
-              ? colors.primary
-              : colors.textMuted,
+          color: hasError ? colors.error : focused ? colors.primary : colors.textMuted,
         },
         /*required && styles.requiredLabel,*/
       ]}
     >
       {label}
-      {required && !readOnly ? " *" : ""}
+      {required && !readOnly ? ' *' : ''}
     </Text>
-    );
+  );
 
-    return (
+  return (
     <View style={[styles.container, containerStyle]}>
-      {labelMode === "static" && renderedLabel}
+      {labelMode === 'static' && renderedLabel}
 
       <View style={[styles.inputContainer, { borderColor }, controlStyle]}>
         {leadingAction ? (
-          <ActionButton
-            {...leadingAction}
-            color={accentColor}
-            disabled={disabled}
-          />
+          <ActionButton {...leadingAction} color={accentColor} disabled={disabled} />
         ) : leadingIcon ? (
-          <View style={styles.icon}>
-            {renderIcon(leadingIcon, accentColor)}
-          </View>
+          <View style={styles.icon}>{renderIcon(leadingIcon, accentColor)}</View>
         ) : null}
 
         <TextInput
           {...inputProps}
           readOnly={readOnly}
-          pointerEvents={readOnly ? "none" : "auto"}
+          pointerEvents={readOnly ? 'none' : 'auto'}
           placeholder={placeholder}
           placeholderTextColor={placeholderTextColor ?? colors.textMuted}
           secureTextEntry={isPassword && !passwordVisible}
@@ -196,15 +171,9 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
         />
 
         {trailingAction ? (
-          <ActionButton
-            {...trailingAction}
-            color={accentColor}
-            disabled={disabled}
-          />
+          <ActionButton {...trailingAction} color={accentColor} disabled={disabled} />
         ) : trailingIcon ? (
-          <View style={styles.icon}>
-            {renderIcon(trailingIcon, accentColor)}
-          </View>
+          <View style={styles.icon}>{renderIcon(trailingIcon, accentColor)}</View>
         ) : null}
 
         {clearable && hasValue && (
@@ -212,7 +181,7 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
             color={accentColor}
             disabled={disabled}
             icon="close"
-            onPress={() => onChangeText?.("")}
+            onPress={() => onChangeText?.('')}
           />
         )}
 
@@ -220,7 +189,7 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
           <ActionButton
             color={accentColor}
             disabled={disabled}
-            icon={passwordVisible ? "eye-off-outline" : "eye-outline"}
+            icon={passwordVisible ? 'eye-off-outline' : 'eye-outline'}
             onPress={() => setPasswordVisible((visible) => !visible)}
           />
         )}
@@ -229,21 +198,18 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(
       {error ? (
         <Text style={[styles.feedback, { color: colors.error }]}>{error}</Text>
       ) : helperText ? (
-        <Text style={[styles.feedback, { color: colors.textMuted }]}>
-          {helperText}
-        </Text>
+        <Text style={[styles.feedback, { color: colors.textMuted }]}>{helperText}</Text>
       ) : null}
     </View>
-    );
-  },
-);
+  );
+});
 
 const styles = StyleSheet.create({
   container: {
     position: 'relative',
-    width: "100%",
+    width: '100%',
     marginBottom: 12,
-    paddingVertical: 8
+    paddingVertical: 8,
   },
   label: {
     zIndex: 9,
@@ -262,8 +228,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 8,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   input: {
     flex: 1,
@@ -271,7 +237,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 10,
     fontSize: 16,
-    outlineStyle: "solid",
+    outlineStyle: 'solid',
     outlineWidth: 0,
   },
   feedback: {
@@ -282,14 +248,14 @@ const styles = StyleSheet.create({
   icon: {
     width: 32,
     minHeight: 44,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   action: {
     width: 40,
     minHeight: 44,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   actionPressed: {
     opacity: 0.6,

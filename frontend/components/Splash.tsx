@@ -5,14 +5,14 @@ import { useSession } from '@/contexts/authContext';
 import { Colors } from '@/constants/Colors';
 
 // Show the splash screen until the session has been restored.
-SplashScreen.preventAutoHideAsync().catch(() => { });
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export function SplashScreenController() {
   const { isLoading } = useSession();
 
   useEffect(() => {
     if (!isLoading) {
-      SplashScreen.hideAsync().catch(() => { });
+      SplashScreen.hideAsync().catch(() => {});
     }
   }, [isLoading]);
 

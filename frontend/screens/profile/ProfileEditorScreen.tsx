@@ -88,10 +88,7 @@ export function ProfileEditorScreen() {
     [user],
   );
 
-  const submitProfile = useMemo(
-    () => handleSubmit(handleProfile),
-    [handleSubmit, handleProfile],
-  );
+  const submitProfile = useMemo(() => handleSubmit(handleProfile), [handleSubmit, handleProfile]);
 
   useFooterAction({
     title: 'Edit',

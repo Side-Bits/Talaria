@@ -14,7 +14,7 @@ export function useActivities(travelId?: string) {
 
   const retry = useCallback(() => {
     setState({ status: 'loading' });
-    setRequestVersion(version => version + 1);
+    setRequestVersion((version) => version + 1);
   }, []);
 
   useEffect(() => {

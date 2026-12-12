@@ -78,10 +78,7 @@ export function ActivityEditorScreen() {
 
   return (
     <ThemedView type="left">
-      <Header
-        button_back={true}
-        label={!activityId ? 'Create activity' : (activityName ?? ' ')}
-      />
+      <Header button_back={true} label={!activityId ? 'Create activity' : (activityName ?? ' ')} />
       <ThemedView type="left">
         <Categories />
         <FormInput

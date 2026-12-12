@@ -1,9 +1,9 @@
-import { ThemedView } from "@/components/ThemedView";
-import { Colors } from "@/constants/Colors";
-import { BlurView } from "expo-blur";
-import { Slot } from "expo-router";
-import { Platform, StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ThemedView } from '@/components/ThemedView';
+import { Colors } from '@/constants/Colors';
+import { BlurView } from 'expo-blur';
+import { Slot } from 'expo-router';
+import { Platform, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function AuthLayout() {
   // TODO: if first time show onboarding then register
@@ -22,9 +22,9 @@ export function AuthLayout() {
       <View
         style={{
           flex: 1,
-          width: "100%",
+          width: '100%',
           maxWidth: 500,
-          backgroundColor: "#FFF",
+          backgroundColor: '#FFF',
         }}
       >
         {/*{Platform.OS === "web" && (
@@ -41,15 +41,11 @@ export function AuthLayout() {
         <View
           style={{
             flex: 1,
-            width: "100%",
-            backgroundColor: "#ffffff00",
+            width: '100%',
+            backgroundColor: '#ffffff00',
           }}
         >
-          <BlurView
-            intensity={999}
-            pointerEvents="none"
-            style={StyleSheet.absoluteFill}
-          />
+          <BlurView intensity={999} pointerEvents="none" style={StyleSheet.absoluteFill} />
           <Slot />
         </View>
       </View>

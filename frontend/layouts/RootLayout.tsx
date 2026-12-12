@@ -22,14 +22,16 @@ function RootNavigator() {
     return null;
   }
 
-  const DEV_BYPASS_AUTH = false  // TODO: remove before commit
-  const isAuthenticated = DEV_BYPASS_AUTH || !!session
+  const DEV_BYPASS_AUTH = false; // TODO: remove before commit
+  const isAuthenticated = DEV_BYPASS_AUTH || !!session;
 
   return (
-    <Stack screenOptions={{
-      headerShown: false,
-      contentStyle: { backgroundColor: "white" }
-    }}>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: 'white' },
+      }}
+    >
       <Stack.Protected guard={isAuthenticated}>
         <Stack.Screen name="(app)" options={{ headerTitle: 'Talaria' }} />
       </Stack.Protected>

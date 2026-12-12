@@ -15,19 +15,14 @@ type Props = {
   label: string;
 };
 
-export function Header({
-  button_back,
-  button_notifications,
-  popover,
-  label
-}: Props) {
+export function Header({ button_back, button_notifications, popover, label }: Props) {
   const haveOptions = popover && Object.keys(popover).length > 0;
   const [openMenu, setOpenMenu] = useState(false);
   const [openNotifications, setOpenNotifications] = useState(false);
 
   return (
     <View style={styles.container}>
-      <ThemedView type='between' style={styles.header}>
+      <ThemedView type="between" style={styles.header}>
         <View style={styles.action}>
           {button_back && (
             <Pressable onPress={() => router.back()}>
@@ -40,11 +35,13 @@ export function Header({
             </Pressable>
           )}
         </View>
-        <ThemedText type="title" style={styles.title}>{label}</ThemedText>
+        <ThemedText type="title" style={styles.title}>
+          {label}
+        </ThemedText>
         <View style={styles.action}>
           {haveOptions ? (
             <Pressable
-              onPress={() => setOpenMenu(isOpen => !isOpen)}
+              onPress={() => setOpenMenu((isOpen) => !isOpen)}
               accessibilityRole="button"
               accessibilityState={{ expanded: openMenu }}
             >
@@ -57,7 +54,7 @@ export function Header({
             </Pressable>
           ) : button_notifications ? (
             <Pressable
-              onPress={() => setOpenNotifications(isOpen => !isOpen)}
+              onPress={() => setOpenNotifications((isOpen) => !isOpen)}
               accessibilityRole="button"
               accessibilityState={{ expanded: openNotifications }}
             >
@@ -100,7 +97,7 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    textAlign: 'center'
+    textAlign: 'center',
   },
   action: {
     width: 32,
@@ -116,5 +113,5 @@ const styles = StyleSheet.create({
     color: 'Colors.light.onBackground',
     backgroundColor: Colors.light.background,
     borderColor: Colors.light.border,
-  }
+  },
 });
