@@ -22,12 +22,12 @@ export function ProfileDetailsScreen() {
 
   const handlePressEditProfile = () => {
     router.push({
-      pathname: "/(app)/(editor)/profile/edit"
+      pathname: '/(app)/(editor)/profile/edit',
     });
   };
 
   return (
-    <ThemedView type='left'>
+    <ThemedView type="left">
       <Header
         button_back={true}
         popover={{
@@ -45,9 +45,9 @@ export function ProfileDetailsScreen() {
               await session.signOut();
               router.replace('/(auth)/sign-in');
             },
-          }
+          },
         }}
-        label='Profile'
+        label="Profile"
       />
       {state.status === 'loading' ? (
         <View style={styles.feedback}>
@@ -62,63 +62,88 @@ export function ProfileDetailsScreen() {
         />
       ) : (
         <>
-          <ThemedView type='list' style={{ width: '100%' }}>
-            <ThemedView type='left' margin={32} style={{ alignItems: 'center' }}>
-              <IconProfile
-                size={80}
-                letter={letter}
-                image={profileData?.image}
-              />
-              <ThemedText type='center' style={{ marginTop: 8 }}>@{user?.username}</ThemedText>
+          <ThemedView type="list" style={{ width: '100%' }}>
+            <ThemedView type="left" style={{ alignItems: 'center', marginBottom: 32 }}>
+              <IconProfile size={80} letter={letter} image={profileData?.image} />
+              <ThemedText type="center" style={{ marginTop: 8 }}>
+                @{user?.username}
+              </ThemedText>
             </ThemedView>
-            <ThemedView type='between' style={{ gap: 8, width: 'auto', borderRadius: 8, marginHorizontal: 16 }}>
-              <ThemedView type='column'>
-                <ThemedText type='subtitle'>{profileData?.numTrips ?? "-"}</ThemedText>
-                <ThemedText type='small' textMuted={true}>Trips</ThemedText>
+            <ThemedView
+              type="between"
+              style={{ gap: 8, width: 'auto', borderRadius: 8, marginHorizontal: 16 }}
+            >
+              <ThemedView type="column">
+                <ThemedText type="subtitle">{profileData?.numTrips ?? '-'}</ThemedText>
+                <ThemedText type="small" textMuted={true}>
+                  Trips
+                </ThemedText>
               </ThemedView>
-              <ThemedView type='column'>
-                <ThemedText type='subtitle'>{profileData?.numCountries ?? '-'}</ThemedText>
-                <ThemedText type='small' textMuted={true}>Countries</ThemedText>
+              <ThemedView type="column">
+                <ThemedText type="subtitle">{profileData?.numCountries ?? '-'}</ThemedText>
+                <ThemedText type="small" textMuted={true}>
+                  Countries
+                </ThemedText>
               </ThemedView>
-              <ThemedView type='column'>
-                <ThemedText type='subtitle'>{profileData?.since ? formatDateDDMMYYYY(profileData.since) : "-"}</ThemedText>
-                <ThemedText type='small' textMuted={true}>Since</ThemedText>
-              </ThemedView>
-            </ThemedView>
-            <ThemedLine type='all' />
-            <ThemedView type='list' margin={8} style={globalStyles.simpleContainer}>
-              <ThemedView type='between' margin={8}>
-                <ThemedText type='small' textMuted={true}>Name</ThemedText>
-                <ThemedText type='small'>{profileData?.name}</ThemedText>
-              </ThemedView>
-              <ThemedView type='between' margin={8}>
-                <ThemedText type='small' textMuted={true}>Last names</ThemedText>
-                <ThemedText type='small'>{[profileData?.surname1, profileData?.surname2].filter(Boolean).join(' ')}</ThemedText>
-              </ThemedView>
-              <ThemedView type='between' margin={8}>
-                <ThemedText type='small' textMuted={true}>Email</ThemedText>
-                <ThemedText type='small'>{profileData?.email}</ThemedText>
-              </ThemedView>
-              <ThemedView type='between'>
-                <ThemedText type='small' textMuted={true}>Birthdate</ThemedText>
-                <ThemedText type='small'>{profileData?.birthdate ? formatDateDDMMYYYY(profileData.birthdate) : ''}</ThemedText>
+              <ThemedView type="column">
+                <ThemedText type="subtitle">
+                  {profileData?.since ? formatDateDDMMYYYY(profileData.since) : '-'}
+                </ThemedText>
+                <ThemedText type="small" textMuted={true}>
+                  Since
+                </ThemedText>
               </ThemedView>
             </ThemedView>
-            <ThemedLine type='all' />
-            <ThemedView type='list' margin={8} style={globalStyles.simpleContainer}>
-              <ThemedView type='between'>
-                <ThemedText type='small' textMuted={true}>Language</ThemedText>
-                <ThemedText type='small'>{profileData?.language}</ThemedText>
+            <ThemedLine type="all" />
+            <ThemedView type="list" style={[globalStyles.simpleContainer, { marginBottom: 8 }]}>
+              <ThemedView type="between" style={{ marginBottom: 8 }}>
+                <ThemedText type="small" textMuted={true}>
+                  Name
+                </ThemedText>
+                <ThemedText type="small">{profileData?.name}</ThemedText>
+              </ThemedView>
+              <ThemedView type="between" style={{ marginBottom: 8 }}>
+                <ThemedText type="small" textMuted={true}>
+                  Last names
+                </ThemedText>
+                <ThemedText type="small">
+                  {[profileData?.surname1, profileData?.surname2].filter(Boolean).join(' ')}
+                </ThemedText>
+              </ThemedView>
+              <ThemedView type="between" style={{ marginBottom: 8 }}>
+                <ThemedText type="small" textMuted={true}>
+                  Email
+                </ThemedText>
+                <ThemedText type="small">{profileData?.email}</ThemedText>
+              </ThemedView>
+              <ThemedView type="between">
+                <ThemedText type="small" textMuted={true}>
+                  Birthdate
+                </ThemedText>
+                <ThemedText type="small">
+                  {profileData?.birthdate ? formatDateDDMMYYYY(profileData.birthdate) : ''}
+                </ThemedText>
               </ThemedView>
             </ThemedView>
-            <ThemedView type='list' margin={16} style={globalStyles.simpleContainer}>
-              <ThemedView type='between'>
-                <ThemedText type='small' textMuted={true}>Currency</ThemedText>
-                <ThemedText type='small'>{profileData?.currency}</ThemedText>
+            <ThemedLine type="all" />
+            <ThemedView type="list" style={[globalStyles.simpleContainer, { marginBottom: 8 }]}>
+              <ThemedView type="between">
+                <ThemedText type="small" textMuted={true}>
+                  Language
+                </ThemedText>
+                <ThemedText type="small">{profileData?.language}</ThemedText>
+              </ThemedView>
+            </ThemedView>
+            <ThemedView type="list" style={[globalStyles.simpleContainer, { marginBottom: 16 }]}>
+              <ThemedView type="between">
+                <ThemedText type="small" textMuted={true}>
+                  Currency
+                </ThemedText>
+                <ThemedText type="small">{profileData?.currency}</ThemedText>
               </ThemedView>
             </ThemedView>
           </ThemedView>
-          <View style={{ height: 80, width: "100%" }} />
+          <View style={{ height: 80, width: '100%' }} />
         </>
       )}
     </ThemedView>
