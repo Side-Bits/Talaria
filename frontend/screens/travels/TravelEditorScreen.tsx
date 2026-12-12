@@ -18,6 +18,7 @@ import { isImageAsset, setImageBase64, useImagePicker } from '@/scripts/ImageScr
 import type { DocumentPickerAsset } from 'expo-document-picker';
 import { useToast } from '@/hooks/useToast';
 import { useFooterAction } from '@/contexts/footerActionsContext';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export function setImage(asset: DocumentPickerAsset | null) {
   if (!asset) {
@@ -73,7 +74,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
       const base64 = await setImageBase64(asset.uri, Dimensions.get('window').width);
 
       setValue('image', base64);
-    } catch (error) {
+    } catch {
       showToast({
         title: 'Error',
         message: 'Could not process the selected image',
@@ -127,7 +128,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
   return (
     <ThemedView type="left">
       <Header button_back={true} label={!travel_id ? 'Create trip' : (travel?.name ?? ' ')} />
-      <ThemedView type="left" style={{ width: '100%' }}>
+      <KeyboardAwareScrollView style={{ width: '100%' }}>
         <Pressable style={styles.hero} onPress={selectImage}>
           {setImage(image)}
         </Pressable>
@@ -140,7 +141,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
           required
           disabled={isSubmitting}
         />
-        <ThemedView type="between" style={{ width: '100%' }}>
+        <ThemedView type="between">
           <View style={{ flex: 1 }}>
             <FormDate
               control={control}
@@ -188,7 +189,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
           </ThemedText>
           <Participants editable={true} size={40} data={{}} />
         </View>
-      </ThemedView>
+      </KeyboardAwareScrollView>
       <View style={{ height: 103, width: '100%' }} />
     </ThemedView>
   );

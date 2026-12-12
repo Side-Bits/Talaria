@@ -2,13 +2,16 @@ import { Stack } from 'expo-router';
 import { SessionProvider, useSession } from '@/contexts/authContext';
 import { SplashScreenController } from '@/components/Splash';
 import { ToastProvider } from '@/contexts/toastContext';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 export function RootLayout() {
   return (
     <ToastProvider>
       <SessionProvider>
         <SplashScreenController />
-        <RootNavigator />
+        <KeyboardProvider>
+          <RootNavigator />
+        </KeyboardProvider>
       </SessionProvider>
     </ToastProvider>
   );
@@ -22,8 +25,7 @@ function RootNavigator() {
     return null;
   }
 
-  const DEV_BYPASS_AUTH = false; // TODO: remove before commit
-  const isAuthenticated = DEV_BYPASS_AUTH || !!session;
+  const isAuthenticated = !!session;
 
   return (
     <Stack
