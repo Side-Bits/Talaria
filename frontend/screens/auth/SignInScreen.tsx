@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useSession } from '@/contexts/authContext';
 
-import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { FormInput } from '@/components/FormInput';
 import { ThemedButton } from '@/components/ThemedButton';
 import { ThemedCheckbox } from '@/components/ThemedCheckbox';
-import { Alert, StyleSheet, Image } from 'react-native';
+import { Alert, Image, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { ApiError } from '@/services/api';
 import { loginSchema } from '@/schemas/auth.schema';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -45,22 +45,24 @@ export function SignInScreen() {
   return (
     <>
       <KeyboardAwareScrollView contentContainerStyle={styles.container}>
-        <ThemedView type="center">
-          <ThemedView
-            type="column"
-            style={{
-              justifyContent: 'center',
-              maxWidth: 400,
-              width: '100%',
-              paddingHorizontal: 16,
-            }}
+        <View style={globalStyles.center}>
+          <View
+            style={[
+              globalStyles.column,
+              {
+                justifyContent: 'center',
+                maxWidth: 400,
+                width: '100%',
+                paddingHorizontal: 16,
+              },
+            ]}
           >
-            <ThemedView type="center" style={{ maxHeight: 100 }}>
+            <View style={[globalStyles.center, { maxHeight: 100 }]}>
               <Image
                 source={require('../../assets/images/favicon.png')}
                 style={{ width: 100, height: 100 }}
               />
-            </ThemedView>
+            </View>
             <ThemedText type="title" style={styles.title}>
               Welcome back!
             </ThemedText>
@@ -86,22 +88,22 @@ export function SignInScreen() {
               required
               disabled={isSubmitting}
             />
-            <ThemedView type="between" style={{ marginBottom: 16 }}>
+            <View style={[globalStyles.between, { marginBottom: 16 }]}>
               <ThemedCheckbox label="Remember me"></ThemedCheckbox>
               <ThemedText type="link" onPress={() => console.log('Forgot password')}>
                 Forgot password?
               </ThemedText>
-            </ThemedView>
+            </View>
             <ThemedButton
               title="Sign in"
               onPress={handleSubmit(handleLogin)}
               loading={isSubmitting}
             />
-            {/* <ThemedView type='between' style={{ marginTop: 16, marginBottom: 16 }}>
+            {/* <View style={[globalStyles.between, { marginTop: 16, marginBottom: 16 }]}>
                     <View style={{ flex: 1, height: 1, backgroundColor: Colors.light.border }} />
                         <ThemedText type="default" style={{ color: Colors.light.textMuted, marginLeft: 16, marginRight: 16 }}>Or</ThemedText>
                     <View style={{ flex: 1, height: 1, backgroundColor: Colors.light.border }} />
-                </ThemedView>
+                </View>
                 <ThemedButton title='Continue with Google' buttonStyle={{ backgroundColor: '#FAFAFA' }} textStyle={{ color: Colors.light.onSurface }} onPress={() => console.log('Continue with Google')} /> */}
             <ThemedText style={styles.authPrompt}>
               Don&apos;t have an account?{' '}
@@ -109,8 +111,8 @@ export function SignInScreen() {
                 Sign up
               </ThemedText>
             </ThemedText>
-          </ThemedView>
-        </ThemedView>
+          </View>
+        </View>
       </KeyboardAwareScrollView>
       <KeyboardToolbar />
     </>

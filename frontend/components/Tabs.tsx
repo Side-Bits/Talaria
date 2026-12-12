@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { ThemedText } from './ThemedText';
-import { ThemedView } from './ThemedView';
 import { Colors } from '@/constants/Colors';
 
 type Tab = {
@@ -19,10 +19,12 @@ export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
   const tabs = Object.entries(data);
   const hasMoreThanFourTabs = tabs.length > 4;
   const tabItems = tabs.map(([key, tab]) => (
-    <ThemedView
-      type="center"
+    <View
       key={key}
-      style={scroll ? (hasMoreThanFourTabs ? styles.scrollTab : styles.flexTab) : undefined}
+      style={[
+        globalStyles.center,
+        scroll ? (hasMoreThanFourTabs ? styles.scrollTab : styles.flexTab) : undefined,
+      ]}
     >
       <ThemedText
         type="center"
@@ -34,7 +36,7 @@ export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
       >
         {tab.label}
       </ThemedText>
-    </ThemedView>
+    </View>
   ));
 
   return (
@@ -49,9 +51,7 @@ export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
           {tabItems}
         </ScrollView>
       ) : (
-        <ThemedView type="between" style={styles.container}>
-          {tabItems}
-        </ThemedView>
+        <View style={[globalStyles.between, styles.container]}>{tabItems}</View>
       )}
     </View>
   );

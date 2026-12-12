@@ -1,6 +1,6 @@
 import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { Travel } from '@/types/travel';
 import { useRouter } from 'expo-router';
@@ -28,14 +28,14 @@ export function TravelCard({ travel, onPress }: TravelCardProps) {
       }));
 
   const content = (
-    <ThemedView type="list" style={styles.content}>
+    <View style={[globalStyles.list, styles.content]}>
       <ThemedText type="default" style={[styles.name, travel.image && styles.textOnImage]}>
         {travel.name}
       </ThemedText>
       <ThemedText type="default" style={travel.image && styles.textOnImage}>
         {date}
       </ThemedText>
-    </ThemedView>
+    </View>
   );
 
   return (

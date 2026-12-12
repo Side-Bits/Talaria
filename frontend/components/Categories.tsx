@@ -1,23 +1,20 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { ThemedText } from './ThemedText';
-import { ThemedView } from './ThemedView';
 import { IconCategory } from './IconCategory';
 
 export function Categories() {
-  const [activeCategory, setActiveCategory] = useState(0);
-
   return (
-    <ThemedView type="left" style={styles.container}>
+    <View style={[globalStyles.left, styles.container]}>
       <ThemedText type="small" textMuted={true} style={{ marginBottom: 6, width: '100%' }}>
         Categories
       </ThemedText>
-      <ThemedView type="row" style={styles.icons}>
+      <View style={[globalStyles.row, styles.icons]}>
         {Array.from({ length: 1 }, (_, index) => (
-          <IconCategory size={40} />
+          <IconCategory key={index} size={40} />
         ))}
-      </ThemedView>
-    </ThemedView>
+      </View>
+    </View>
   );
 }
 

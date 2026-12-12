@@ -1,7 +1,7 @@
 import { ComponentProps } from 'react';
-import { StyleSheet, Pressable } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 
-import { ThemedView } from './ThemedView';
 import { ThemedText } from './ThemedText';
 import { Colors } from '@/constants/Colors';
 import { Ionicons } from '@expo/vector-icons';
@@ -19,7 +19,7 @@ type Props = {
 
 export function Popover({ data }: Props) {
   return (
-    <ThemedView type="column" style={[styles.popover, { width: 160 }]}>
+    <View style={[globalStyles.column, styles.popover, { width: 160 }]}>
       {Object.entries(data).map(([key, element]) => (
         <Pressable key={key} style={styles.option} onPress={element.onclick}>
           <Ionicons name={element.icon} size={20} color={element.color ?? Colors.light.onSurface} />
@@ -28,7 +28,7 @@ export function Popover({ data }: Props) {
           </ThemedText>
         </Pressable>
       ))}
-    </ThemedView>
+    </View>
   );
 }
 

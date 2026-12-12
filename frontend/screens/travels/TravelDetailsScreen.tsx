@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { ThemedView } from '@/components/ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { Header } from '@/components/Header';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedButton } from '@/components/ThemedButton';
@@ -23,9 +23,9 @@ export function TravelDetailsScreen() {
 
     if (activeTab === 'undated') {
       return (
-        <ThemedView type="center" style={styles.feedback}>
+        <View style={[globalStyles.center, styles.feedback]}>
           <ThemedText textMuted={true}>Undated trips aren’t available yet</ThemedText>
-        </ThemedView>
+        </View>
       );
     }
 
@@ -33,7 +33,7 @@ export function TravelDetailsScreen() {
 
     if (trips.length === 0) {
       return (
-        <ThemedView type="center" style={styles.feedback}>
+        <View style={[globalStyles.center, styles.feedback]}>
           <ThemedText textMuted={true}>
             {activeTab === 'planned'
               ? state.data.Going[0]
@@ -44,7 +44,7 @@ export function TravelDetailsScreen() {
           <ThemedText type="link" onPress={() => router.push('/(app)/(editor)/travels/create')}>
             Create an travel
           </ThemedText>
-        </ThemedView>
+        </View>
       );
     }
 
@@ -52,7 +52,7 @@ export function TravelDetailsScreen() {
   }
 
   return (
-    <ThemedView type="left">
+    <View style={globalStyles.left}>
       <Header button_back={false} button_notifications={true} label="My Trips" />
       {state.status === 'loading' ? (
         <View style={styles.feedback}>
@@ -68,7 +68,7 @@ export function TravelDetailsScreen() {
       ) : state.data.Going.length === 0 && state.data.Done.length === 0 ? (
         <>
           <ImageGallery />
-          <ThemedView type="center" style={styles.feedback}>
+          <View style={[globalStyles.center, styles.feedback]}>
             <ThemedText type="subtitle">Every journey tells a story</ThemedText>
             <ThemedText textMuted={true}>Your next adventure starts with a plan</ThemedText>
             <ThemedButton
@@ -77,7 +77,7 @@ export function TravelDetailsScreen() {
               size="sm"
               onPress={() => router.push('/(app)/(editor)/travels/create')}
             />
-          </ThemedView>
+          </View>
           <View style={styles.bottomSpacer} />
         </>
       ) : (
@@ -93,13 +93,13 @@ export function TravelDetailsScreen() {
             onTabChange={setActiveTab}
             scroll={false}
           />
-          <ThemedView type="left" style={styles.trips}>
+          <View style={[globalStyles.left, styles.trips]}>
             {renderTrips()}
             <View style={styles.bottomSpacer} />
-          </ThemedView>
+          </View>
         </>
       )}
-    </ThemedView>
+    </View>
   );
 }
 

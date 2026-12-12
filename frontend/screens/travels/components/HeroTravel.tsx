@@ -1,6 +1,6 @@
 import { Colors } from '@/constants/Colors';
-import { ThemedView } from '../../../components/ThemedView';
 import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { ThemedText } from '@/components/ThemedText';
 import { Travel } from '@/types/travel';
 import { formatTravelDates } from '@/scripts/DataScripts';
@@ -52,12 +52,12 @@ export function HeroTravel({ travel }: Props) {
       ) : (
         <View style={styles.banner} />
       )}
-      <ThemedView type="list" style={styles.box}>
+      <View style={[globalStyles.list, styles.box]}>
         <ThemedText style={[styles.name, travel.image && styles.textOnImage]}>
           {travel.name}
         </ThemedText>
         <ThemedText style={[styles.date, travel.image && styles.textOnImage]}>{date}</ThemedText>
-      </ThemedView>
+      </View>
     </Pressable>
   );
 }

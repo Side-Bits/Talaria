@@ -1,14 +1,14 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { Colors } from '@/constants/Colors';
 import type { FooterActionOptions } from '@/contexts/footerActionsContext';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ThemedButton } from './ThemedButton';
-import { ThemedView } from './ThemedView';
 
 export function FooterActions({ title, onPress, disabled, loading, id }: FooterActionOptions) {
   return (
-    <ThemedView type="gap" style={styles.footer}>
+    <View style={[globalStyles.gap, styles.footer]}>
       <ThemedButton
         style={styles.back}
         iconOnly
@@ -26,7 +26,7 @@ export function FooterActions({ title, onPress, disabled, loading, id }: FooterA
         disabled={disabled}
         loading={loading}
       />
-    </ThemedView>
+    </View>
   );
 }
 

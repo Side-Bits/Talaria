@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
-import { ThemedView } from '@/components/ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { ThemedText } from '@/components/ThemedText';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Header } from '@/components/Header';
@@ -69,7 +69,7 @@ export function ActivitiesDetailsScreen() {
   };
 
   return (
-    <ThemedView type="left" style={{ marginBottom: 64 }}>
+    <View style={[globalStyles.left, { marginBottom: 64 }]}>
       <Header
         button_back={true}
         popover={{
@@ -96,10 +96,10 @@ export function ActivitiesDetailsScreen() {
       ) : (
         <>
           <HeroActivity image={travel?.image} />
-          <ThemedView type="between" style={{ marginBottom: 8 }}>
+          <View style={[globalStyles.between, { marginBottom: 8 }]}>
             <ThemedText>{travelDate}</ThemedText>
             <Participants editable={false} size={25} data={{}} />
-          </ThemedView>
+          </View>
           <ThemedText textMuted={true} style={styles.description}>
             {travel?.description}
           </ThemedText>
@@ -116,7 +116,7 @@ export function ActivitiesDetailsScreen() {
               />
             )
           ) : (
-            <ThemedView type="center" style={styles.feedback}>
+            <View style={[globalStyles.center, styles.feedback]}>
               <ThemedText type="subtitle">Start your itinerary</ThemedText>
               <ThemedText textMuted={true}>
                 Add your first activity to start planning your trip
@@ -127,9 +127,9 @@ export function ActivitiesDetailsScreen() {
                 size="sm"
                 onPress={handleCreateActivity}
               />
-            </ThemedView>
+            </View>
           )}
-          <ThemedView type="left">
+          <View style={globalStyles.left}>
             {activity
               .filter((item) => day === 0 || item.day === day)
               .map((item, i, arr) => (
@@ -143,11 +143,11 @@ export function ActivitiesDetailsScreen() {
                   <ActivityCard activity={item} />
                 </React.Fragment>
               ))}
-          </ThemedView>
+          </View>
           <View style={{ height: 30, width: '100%' }} />
         </>
       )}
-    </ThemedView>
+    </View>
   );
 }
 

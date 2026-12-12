@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { View, Pressable, StyleSheet, Image, Dimensions } from 'react-native';
-import { ThemedView } from '@/components/ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { ThemedText } from '@/components/ThemedText';
 import { FormDate } from '@/components/FormDate';
 import { FormInput } from '@/components/FormInput';
@@ -23,11 +23,11 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 export function setImage(asset: DocumentPickerAsset | null) {
   if (!asset) {
     return (
-      <ThemedView type="center" style={{ flex: 1 }}>
+      <View style={[globalStyles.center, { flex: 1 }]}>
         <ThemedText type="default" textMuted={true}>
           Add front page
         </ThemedText>
-      </ThemedView>
+      </View>
     );
   }
 
@@ -103,8 +103,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
       try {
         await createTravel(travel);
         router.back();
-      } catch (error) {
-        // console.error('Failed to create the travel:', error);
+      } catch {
         showToast({
           title: 'Error',
           message: 'Could not create the travel',
@@ -126,7 +125,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
   });
 
   return (
-    <ThemedView type="left">
+    <View style={globalStyles.left}>
       <Header button_back={true} label={!travel_id ? 'Create trip' : (travel?.name ?? ' ')} />
       <KeyboardAwareScrollView style={{ width: '100%' }}>
         <Pressable style={styles.hero} onPress={selectImage}>
@@ -141,7 +140,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
           required
           disabled={isSubmitting}
         />
-        <ThemedView type="between">
+        <View style={globalStyles.between}>
           <View style={{ flex: 1 }}>
             <FormDate
               control={control}
@@ -165,7 +164,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
               disabled={isSubmitting}
             />
           </View>
-        </ThemedView>
+        </View>
         <FormInput
           control={control}
           trigger={trigger}
@@ -191,7 +190,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
         </View>
       </KeyboardAwareScrollView>
       <View style={{ height: 103, width: '100%' }} />
-    </ThemedView>
+    </View>
   );
 }
 

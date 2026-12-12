@@ -1,5 +1,5 @@
 import { View, Alert } from 'react-native';
-import { ThemedView } from '@/components/ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { ThemedText } from '@/components/ThemedText';
 import { Header } from '@/components/Header';
 import { useFooterAction } from '@/contexts/footerActionsContext';
@@ -77,9 +77,9 @@ export function ActivityEditorScreen() {
   }, [travelId, activityId, reset]);
 
   return (
-    <ThemedView type="left">
+    <View style={globalStyles.left}>
       <Header button_back={true} label={!activityId ? 'Create activity' : (activityName ?? ' ')} />
-      <ThemedView type="left">
+      <View style={globalStyles.left}>
         <Categories />
         <FormInput
           control={control}
@@ -90,7 +90,7 @@ export function ActivityEditorScreen() {
           required
           disabled={isSubmitting}
         />
-        <ThemedView type="between">
+        <View style={globalStyles.between}>
           <View style={{ flex: 1 }}>
             <FormDate
               control={control}
@@ -116,7 +116,7 @@ export function ActivityEditorScreen() {
               disabled={isSubmitting}
             />
           </View>
-        </ThemedView>
+        </View>
         <FormInput
           control={control}
           trigger={trigger}
@@ -148,8 +148,8 @@ export function ActivityEditorScreen() {
           </ThemedText>
           <Participants editable={true} size={40} data={{}} />
         </View>
-      </ThemedView>
+      </View>
       <View style={{ height: 103, width: '100%' }} />
-    </ThemedView>
+    </View>
   );
 }

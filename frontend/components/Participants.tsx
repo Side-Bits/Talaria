@@ -1,5 +1,5 @@
 import { View, StyleSheet, Pressable } from 'react-native';
-import { ThemedView } from './ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { IconProfile } from './IconProfile';
 import { useSession } from '@/contexts/authContext';
 
@@ -25,7 +25,7 @@ export function Participants({ editable, size, data = {} }: Props) {
   const letter = user?.username ? user.username.charAt(0).toUpperCase() : ' ';
 
   return (
-    <ThemedView type="row">
+    <View style={globalStyles.row}>
       {participants.map((participant, i) => (
         <View
           key={participant.id_client}
@@ -41,7 +41,7 @@ export function Participants({ editable, size, data = {} }: Props) {
           <IconProfile size={size} letter={'+'} />
         </Pressable>
       )}
-    </ThemedView>
+    </View>
   );
 }
 

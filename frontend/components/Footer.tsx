@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { router, useGlobalSearchParams, useSegments } from 'expo-router';
-import { ThemedView } from './ThemedView';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
 import {
@@ -31,7 +31,7 @@ export function Footer() {
 
   return (
     <View style={styles.footer}>
-      <ThemedView type="between" style={styles.container}>
+      <View style={[globalStyles.between, styles.container]}>
         {destinations.map((destination) => (
           <FooterButton
             key={destination.id}
@@ -39,7 +39,7 @@ export function Footer() {
             isActive={destination.id === activeTab}
           />
         ))}
-      </ThemedView>
+      </View>
     </View>
   );
 }
@@ -66,13 +66,13 @@ function FooterButton({
       accessibilityState={{ selected: isActive }}
       style={[styles.box, isActive ? styles.active : undefined]}
     >
-      <ThemedView type="center" style={styles.item}>
+      <View style={[globalStyles.center, styles.item]}>
         <Ionicons
           name={icon.name}
           size={icon.size}
           color={isActive ? Colors.light.onNavigationActive : Colors.light.navigationInactive}
         />
-      </ThemedView>
+      </View>
     </Pressable>
   );
 }

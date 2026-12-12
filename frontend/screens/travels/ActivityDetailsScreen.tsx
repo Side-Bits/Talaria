@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { ActivityIndicator, View, StyleSheet, Alert } from 'react-native';
-import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { Header } from '@/components/Header';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -34,7 +33,7 @@ export function ActivityDetailsScreen() {
   };
 
   return (
-    <ThemedView type="left">
+    <View style={globalStyles.left}>
       <Header
         button_back={true}
         popover={{
@@ -60,36 +59,36 @@ export function ActivityDetailsScreen() {
         />
       ) : (
         <>
-          <ThemedView type="left">
-            <ThemedView type="left" style={{ alignItems: 'center', marginBottom: 16 }}>
+          <View style={globalStyles.left}>
+            <View style={[globalStyles.left, { alignItems: 'center', marginBottom: 16 }]}>
               <IconCategory size={80} />
-            </ThemedView>
+            </View>
             <ThemedText style={styles.description} textMuted={true}>
               {state.data.description}
             </ThemedText>
             <ThemedText type="underlined">Information</ThemedText>
-            <ThemedView type="list" style={[globalStyles.simpleContainer, { marginBottom: 8 }]}>
-              <ThemedView type="between" style={{ marginBottom: 8 }}>
+            <View style={[globalStyles.list, globalStyles.simpleContainer, { marginBottom: 8 }]}>
+              <View style={[globalStyles.between, { marginBottom: 8 }]}>
                 <ThemedText type="small" textMuted={true}>
                   Date
                 </ThemedText>
                 <ThemedText type="small">
                   {formatActivityDates(state.data.start_date, state.data.end_date)}
                 </ThemedText>
-              </ThemedView>
-              <ThemedView type="between" style={{ marginBottom: 8 }}>
+              </View>
+              <View style={[globalStyles.between, { marginBottom: 8 }]}>
                 <ThemedText type="small" textMuted={true}>
                   Location
                 </ThemedText>
                 <ThemedText type="small">{state.data.location}</ThemedText>
-              </ThemedView>
-              <ThemedView type="between">
+              </View>
+              <View style={globalStyles.between}>
                 <ThemedText type="small" textMuted={true}>
                   Total price
                 </ThemedText>
                 <ThemedText type="small">{state.data.price}</ThemedText>
-              </ThemedView>
-            </ThemedView>
+              </View>
+            </View>
             <View style={{ width: '100%', marginBottom: 12 }}>
               <ThemedText type="underlined">People</ThemedText>
               <Participants editable={false} size={40} data={{}} />
@@ -100,11 +99,11 @@ export function ActivityDetailsScreen() {
                         <View style={{ width: '100%', marginBottom: 12, }}>
                             <ThemedText type="underlined">Documents</ThemedText>
                         </View>*/}
-          </ThemedView>
+          </View>
           <View style={{ height: 103, width: '100%' }} />
         </>
       )}
-    </ThemedView>
+    </View>
   );
 }
 

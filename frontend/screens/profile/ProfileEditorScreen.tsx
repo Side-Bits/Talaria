@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Alert, Dimensions, Pressable, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 
-import { ThemedView } from '@/components/ThemedView';
 import { Header } from '@/components/Header';
 import { useSession } from '@/contexts/authContext';
 import { IconProfile } from '@/components/IconProfile';
@@ -119,14 +119,14 @@ export function ProfileEditorScreen() {
   }, [user, reset]);
 
   return (
-    <ThemedView type="left">
+    <View style={globalStyles.left}>
       <Header button_back={true} label="Edit Profile" />
-      <ThemedView type="left">
-        <ThemedView type="left" style={{ alignItems: 'center', marginBottom: 16 }}>
+      <View style={globalStyles.left}>
+        <View style={[globalStyles.left, { alignItems: 'center', marginBottom: 16 }]}>
           <Pressable onPress={selectImage}>
             <IconProfile size={80} letter={letter} image={image} />
           </Pressable>
-        </ThemedView>
+        </View>
         <FormInput
           control={control}
           trigger={trigger}
@@ -201,8 +201,8 @@ export function ProfileEditorScreen() {
           readOnly
           disabled={isSubmitting}
         />
-      </ThemedView>
+      </View>
       <View style={{ height: 100, width: '100%' }} />
-    </ThemedView>
+    </View>
   );
 }

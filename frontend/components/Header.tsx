@@ -1,7 +1,7 @@
 import { ThemedText } from './ThemedText';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { useState } from 'react';
-import { ThemedView } from './ThemedView';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
 import { router } from 'expo-router';
@@ -22,7 +22,7 @@ export function Header({ button_back, button_notifications, popover, label }: Pr
 
   return (
     <View style={styles.container}>
-      <ThemedView type="between" style={styles.header}>
+      <View style={[globalStyles.between, styles.header]}>
         <View style={styles.action}>
           {button_back && (
             <Pressable onPress={() => router.back()}>
@@ -67,7 +67,7 @@ export function Header({ button_back, button_notifications, popover, label }: Pr
             </Pressable>
           ) : null}
         </View>
-      </ThemedView>
+      </View>
       {haveOptions && openMenu && popover && <Popover data={popover} />}
     </View>
   );

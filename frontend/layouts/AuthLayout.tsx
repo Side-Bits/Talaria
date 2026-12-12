@@ -1,8 +1,8 @@
-import { ThemedView } from '@/components/ThemedView';
 import { Colors } from '@/constants/Colors';
 import { BlurView } from 'expo-blur';
 import { Slot } from 'expo-router';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function AuthLayout() {
@@ -11,13 +11,15 @@ export function AuthLayout() {
   const insets = useSafeAreaInsets();
 
   return (
-    <ThemedView
-      type="middle"
-      style={{
-        flex: 1,
-        paddingTop: insets.top,
-        backgroundColor: Colors.light.background,
-      }}
+    <View
+      style={[
+        globalStyles.middle,
+        {
+          flex: 1,
+          paddingTop: insets.top,
+          backgroundColor: Colors.light.background,
+        },
+      ]}
     >
       <View
         style={{
@@ -49,6 +51,6 @@ export function AuthLayout() {
           <Slot />
         </View>
       </View>
-    </ThemedView>
+    </View>
   );
 }
