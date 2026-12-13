@@ -1,11 +1,9 @@
 import { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { globalStyles } from '@/constants/Global';
-
 import { ThemedText } from './ThemedText';
 import { Colors } from '@/constants/Colors';
 import { Ionicons } from '@expo/vector-icons';
-import { globalStyles } from '@/constants/Global';
 
 export type PopoverItem = {
   icon: ComponentProps<typeof Ionicons>['name'];

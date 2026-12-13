@@ -1,8 +1,8 @@
 import { View, StyleSheet, Pressable } from 'react-native';
-import { globalStyles } from '@/constants/Global';
 import { IconProfile } from './IconProfile';
 import { useSession } from '@/contexts/authContext';
 import { ThemedText } from './ThemedText';
+import { globalStyles } from '@/constants/Global';
 
 type Participant = {
   id_client: number;
@@ -64,5 +64,5 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  }
 });

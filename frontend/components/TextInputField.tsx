@@ -194,40 +194,6 @@ export const TextInputField = forwardRef<TextInput, TextInputFieldProps>(functio
           />
         )}
       </View>
-    );
-
-    return (
-    <View style={[styles.container, containerStyle]}>
-      {usesWebFieldset ? (
-        <fieldset
-          className="campo"
-          style={{
-            border: `1px solid ${borderColor}`,
-            borderRadius: 8,
-            boxSizing: "border-box",
-            margin: 0,
-            minWidth: 0,
-            padding: 0,
-            width: "100%",
-          }}
-        >
-          <legend style={{ marginLeft: 8, paddingLeft: 4, paddingRight: 4 }}>
-            <ThemedText
-              type="small"
-              style={{ color: labelColor }}
-            >
-              {label}
-              {required && !readOnly ? " *" : ""}
-            </ThemedText>
-          </legend>
-          {inputControl}
-        </fieldset>
-      ) : (
-        <>
-          {labelMode === "static" && renderedLabel}
-          {inputControl}
-        </>
-      )}
 
       {error ? (
         <Text style={[styles.feedback, { color: colors.error }]}>{error}</Text>
@@ -248,7 +214,7 @@ const styles = StyleSheet.create({
   label: {
     zIndex: 9,
     left: 12,
-    top: 0,
+    top: -1,
     position: 'absolute',
     paddingHorizontal: 8,
     backgroundColor: Colors.light.background,
@@ -258,21 +224,18 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },*/
   inputContainer: {
-    minHeight: 32,
+    minHeight: 48,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 8,
     flexDirection: 'row',
     alignItems: 'center',
   },
-  webFieldsetControl: {
-    borderWidth: 0,
-  },
   input: {
     flex: 1,
     minWidth: 0,
     paddingHorizontal: 4,
-    paddingVertical: 6,
+    paddingVertical: 10,
     fontSize: 16,
     outlineStyle: 'solid',
     outlineWidth: 0,
