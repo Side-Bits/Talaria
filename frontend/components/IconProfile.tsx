@@ -21,7 +21,7 @@ export function IconProfile({ size = 25, letter, image, style }: Props) {
         />
       ) : (
         <ThemedText
-          type='title'
+          type="title"
           selectable={false}
           style={[
             { color: Colors.light.onIcon, fontSize: size * 0.5, paddingBottom: size * 0.05 },
@@ -43,6 +43,6 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     backgroundColor: Colors.light.iconBackground,
     borderWidth: 2,
-    borderColor: Colors.light.background
+    borderColor: Colors.light.background,
   },
 });

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { ThemedView } from '@/components/ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { Header } from '@/components/Header';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedButton } from '@/components/ThemedButton';
@@ -23,9 +23,9 @@ export function TravelDetailsScreen() {
 
     if (activeTab === 'undated') {
       return (
-        <ThemedView type='center' style={styles.feedback}>
+        <View style={[globalStyles.center, styles.feedback]}>
           <ThemedText textMuted={true}>Undated trips aren’t available yet</ThemedText>
-        </ThemedView>
+        </View>
       );
     }
 
@@ -33,32 +33,27 @@ export function TravelDetailsScreen() {
 
     if (trips.length === 0) {
       return (
-        <ThemedView type='center' style={styles.feedback}>
+        <View style={[globalStyles.center, styles.feedback]}>
           <ThemedText textMuted={true}>
-            {activeTab === 'planned' ?
-              (state.data.Going[0] ? 'Your next trip is waiting' : 'No planned trips yet') :
-              'No completed trips yet'}
+            {activeTab === 'planned'
+              ? state.data.Going[0]
+                ? 'Your next trip is waiting'
+                : 'No planned trips yet'
+              : 'No completed trips yet'}
           </ThemedText>
-          <ThemedText
-            type='link'
-            onPress={() => router.push('/(app)/(editor)/travels/create')}
-          >
+          <ThemedText type="link" onPress={() => router.push('/(app)/(editor)/travels/create')}>
             Create an travel
           </ThemedText>
-        </ThemedView>
+        </View>
       );
     }
 
-    return trips.map(travel => <TravelCard key={travel.id} travel={travel} />);
+    return trips.map((travel) => <TravelCard key={travel.id} travel={travel} />);
   }
 
   return (
-    <ThemedView type='left'>
-      <Header
-        button_back={false}
-        button_notifications={true}
-        label="My Trips"
-      />
+    <View style={globalStyles.left}>
+      <Header button_back={false} button_notifications={true} label="My Trips" />
       {state.status === 'loading' ? (
         <View style={styles.feedback}>
           <ActivityIndicator color={Colors.light.primary} />
@@ -73,46 +68,38 @@ export function TravelDetailsScreen() {
       ) : state.data.Going.length === 0 && state.data.Done.length === 0 ? (
         <>
           {/*<ImageGallery />*/}
-          <ThemedView type='center' style={styles.feedback}>
-            <ThemedText type="subtitle">
-              Every journey tells a story
-            </ThemedText>
-            <ThemedText textMuted={true}>
-              Your next adventure starts with a plan
-            </ThemedText>
+          <View style={[globalStyles.center, styles.feedback]}>
+            <ThemedText type="subtitle">Every journey tells a story</ThemedText>
+            <ThemedText textMuted={true}>Your next adventure starts with a plan</ThemedText>
             <ThemedButton
               title="Create an travel"
               width="auto"
-              size='sm'
+              size="sm"
               onPress={() => router.push('/(app)/(editor)/travels/create')}
             />
-          </ThemedView>
+          </View>
           <View style={styles.bottomSpacer} />
         </>
       ) : (
         <>
-          {nextTravel ? (
-            <HeroTravel travel={nextTravel} />
-          ) : (
-            <View style={styles.emptyHero}></View>
-          )}
+          {nextTravel ? <HeroTravel travel={nextTravel} /> : <View style={styles.emptyHero}></View>}
           <Tabs
             data={{
-              planned: { label: "Planned" },
-              undated: { label: "Undated" },
-              completed: { label: "Completed" }
+              planned: { label: 'Planned' },
+              undated: { label: 'Undated' },
+              completed: { label: 'Completed' },
             }}
             activeTab={activeTab}
             onTabChange={setActiveTab}
             scroll={false}
           />
-          <ThemedView type='left' style={styles.trips}>
+          <View style={[globalStyles.left, styles.trips]}>
             {renderTrips()}
             <View style={styles.bottomSpacer} />
-          </ThemedView>
+          </View>
         </>
       )}
-    </ThemedView>
+    </View>
   );
 }
 
@@ -125,7 +112,7 @@ const styles = StyleSheet.create({
     height: 200,
     marginBottom: 16,
     borderRadius: 8,
-    backgroundColor: "#fcfcfc",
+    backgroundColor: '#fcfcfc',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,

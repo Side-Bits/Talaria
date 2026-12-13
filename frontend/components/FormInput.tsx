@@ -4,16 +4,13 @@ import {
   type FieldPath,
   type FieldValues,
   type UseFormTrigger,
-} from "react-hook-form";
+} from 'react-hook-form';
 
-import {
-  TextInputField,
-  type TextInputFieldProps,
-} from "@/components/TextInputField";
+import { TextInputField, type TextInputFieldProps } from '@/components/TextInputField';
 
 export type FormInputProps<T extends FieldValues> = Omit<
   TextInputFieldProps,
-  "value" | "defaultValue" | "error" | "onChangeText"
+  'value' | 'defaultValue' | 'error' | 'onChangeText'
 > & {
   control: Control<T>;
   name: FieldPath<T>;
@@ -33,7 +30,7 @@ export function FormInput<T extends FieldValues>({
       render={({ field, fieldState }) => (
         <TextInputField
           {...inputProps}
-          value={field.value ?? ""}
+          value={field.value ?? ''}
           error={fieldState.error?.message}
           ref={field.ref}
           onBlur={field.onBlur}

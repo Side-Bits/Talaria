@@ -1,5 +1,5 @@
 import { View, StyleSheet, Pressable } from 'react-native';
-import { ThemedView } from './ThemedView';
+import { globalStyles } from '@/constants/Global';
 import { IconProfile } from './IconProfile';
 import { useSession } from '@/contexts/authContext';
 import { ThemedText } from './ThemedText';
@@ -27,7 +27,7 @@ export function Participants({ onPress, size, data = {}, seeUsernames, seeProfil
   ];
 
   return (
-    <ThemedView type='row'>
+    <View style={globalStyles.row}>
       {participants.map((participant, i) => (
         <View
           key={participant.id_client}
@@ -55,7 +55,7 @@ export function Participants({ onPress, size, data = {}, seeUsernames, seeProfil
           />
         </Pressable>
       )}
-    </ThemedView>
+    </View>
   );
 }
 
@@ -64,5 +64,5 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
-  }
+  },
 });

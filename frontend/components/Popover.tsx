@@ -1,26 +1,26 @@
 import { ComponentProps } from 'react';
-import { StyleSheet, Pressable } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 
-import { ThemedView } from "./ThemedView";
-import { ThemedText } from "./ThemedText";
+import { ThemedText } from './ThemedText';
 import { Colors } from '@/constants/Colors';
 import { Ionicons } from '@expo/vector-icons';
 import { globalStyles } from '@/constants/Global';
 
 export type PopoverItem = {
-    icon: ComponentProps<typeof Ionicons>['name'];
-    option: string;
-    color?: string;
-    onclick: () => void;
+  icon: ComponentProps<typeof Ionicons>['name'];
+  option: string;
+  color?: string;
+  onclick: () => void;
 };
 
 type Props = {
-    data: Record<string, PopoverItem>;
+  data: Record<string, PopoverItem>;
 };
 
 export function Popover({ data }: Props) {
     return (
-      <ThemedView type='column' style={[styles.popover, globalStyles.shadow, { width: 160 }]}>
+      <View style={[globalStyles.column, globalStyles.shadow, styles.popover, { width: 160 }]}>
         {Object.entries(data).map(([key, element]) => (
             <Pressable
                 key={key}
@@ -31,7 +31,7 @@ export function Popover({ data }: Props) {
                 <ThemedText style={{ color: element.color ?? Colors.light.onSurface }}>{element.option}</ThemedText>
             </Pressable>
         ))}
-      </ThemedView>  
+      </View>
     );
 }
 

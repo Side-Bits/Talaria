@@ -1,7 +1,7 @@
 import { ThemedText } from './ThemedText';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { useState } from 'react';
-import { ThemedView } from './ThemedView';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
 import { router } from 'expo-router';
@@ -14,19 +14,14 @@ type Props = {
   label: string;
 };
 
-export function Header({
-  button_back,
-  button_notifications,
-  popover,
-  label
-}: Props) {
+export function Header({ button_back, button_notifications, popover, label }: Props) {
   const haveOptions = popover && Object.keys(popover).length > 0;
   const [openMenu, setOpenMenu] = useState(false);
   const [openNotifications, setOpenNotifications] = useState(false);
 
   return (
     <View style={styles.container}>
-      <ThemedView type='between' style={styles.header}>
+      <View style={[globalStyles.between, styles.header]}>
         <View style={styles.action}>
           {button_back && (
             <Pressable onPress={() => router.back()}>
@@ -39,7 +34,9 @@ export function Header({
             </Pressable>
           )}
         </View>
-        <ThemedText type="title" style={styles.title}>{label}</ThemedText>
+        <ThemedText type="title" style={styles.title}>
+          {label}
+        </ThemedText>
         <View style={styles.action}>
           {haveOptions ? (
             <Pressable
@@ -67,7 +64,7 @@ export function Header({
             </Pressable>
           ) : null}
         </View>
-      </ThemedView>
+      </View>
       {haveOptions && openMenu && popover && <Popover data={popover} />}
     </View>
   );
@@ -97,7 +94,7 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    textAlign: 'center'
+    textAlign: 'center',
   },
   action: {
     width: 32,
@@ -113,5 +110,5 @@ const styles = StyleSheet.create({
     color: Colors.light.onBackground,
     backgroundColor: Colors.light.background,
     borderColor: Colors.light.border,
-  }
+  },
 });

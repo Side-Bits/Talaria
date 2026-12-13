@@ -14,7 +14,7 @@ export function useTravels() {
 
   const retry = useCallback(() => {
     setState({ status: 'loading' });
-    setRequestVersion(version => version + 1);
+    setRequestVersion((version) => version + 1);
   }, []);
 
   useEffect(() => {

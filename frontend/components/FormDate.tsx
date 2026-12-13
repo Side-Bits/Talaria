@@ -4,16 +4,13 @@ import {
   type FieldPath,
   type FieldValues,
   type UseFormTrigger,
-} from "react-hook-form";
+} from 'react-hook-form';
 
-import {
-  ThemedDate,
-  type ThemedDateProps,
-} from "@/components/ThemedDate";
+import { ThemedDate, type ThemedDateProps } from '@/components/ThemedDate';
 
 export type FormDateProps<T extends FieldValues> = Omit<
   ThemedDateProps,
-  "value" | "error" | "onChangeText"
+  'value' | 'error' | 'onChangeText'
 > & {
   control: Control<T>;
   name: FieldPath<T>;
@@ -33,7 +30,7 @@ export function FormDate<T extends FieldValues>({
       render={({ field, fieldState }) => (
         <ThemedDate
           {...inputProps}
-          value={field.value ?? ""}
+          value={field.value ?? ''}
           error={fieldState.error?.message}
           ref={field.ref}
           onBlur={field.onBlur}

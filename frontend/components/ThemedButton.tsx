@@ -1,5 +1,5 @@
-import { Colors } from "@/constants/Colors";
-import { ReactNode, useState } from "react";
+import { Colors } from '@/constants/Colors';
+import { ReactNode, useState } from 'react';
 import {
   ActivityIndicator,
   ColorValue,
@@ -11,16 +11,11 @@ import {
   TextStyle,
   ViewStyle,
   View,
-} from "react-native";
+} from 'react-native';
 
-export type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "soft"
-  | "destructive"
-  | "outline";
+export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'destructive' | 'outline';
 
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export type ButtonIconProps = { size: number; color: ColorValue };
 
@@ -30,7 +25,7 @@ type ThemedButtonProps = PressableProps & {
   size?: ButtonSize;
   loading?: boolean;
   radius?: number;
-  width?: ViewStyle["width"];
+  width?: ViewStyle['width'];
   iconOnly?: boolean;
   leadingIcon?: (props: ButtonIconProps) => ReactNode;
   trailingIcon?: (props: ButtonIconProps) => ReactNode;
@@ -40,11 +35,11 @@ type ThemedButtonProps = PressableProps & {
 
 export function ThemedButton({
   title,
-  variant = "primary",
-  size = "md",
+  variant = 'primary',
+  size = 'md',
   loading = false,
   radius = 8,
-  width = "100%",
+  width = '100%',
   iconOnly = false,
   leadingIcon,
   trailingIcon,
@@ -59,23 +54,23 @@ export function ThemedButton({
   const isDisabled = Boolean(disabled || loading);
   const labelStyle = [styles.text, textVariants[variant], textStyle];
   const labelColor = StyleSheet.flatten<TextStyle>(labelStyle).color ?? Colors.light.onPrimary;
-  const iconProps = { size: size === "lg" ? 20 : 16, color: labelColor };
+  const iconProps = { size: size === 'lg' ? 20 : 16, color: labelColor };
 
   return (
     <Pressable
       {...others}
       disabled={isDisabled}
-      onBlur={event => {
+      onBlur={(event) => {
         setFocused(false);
         onBlur?.(event);
       }}
-      style={pressState => [
+      style={(pressState) => [
         styles.button,
         buttonVariants[variant],
         buttonSizes[size],
         { borderRadius: radius, width },
         buttonStyle,
-        typeof style === "function" ? style(pressState) : style,
+        typeof style === 'function' ? style(pressState) : style,
         pressState.pressed && !isDisabled && styles.pressed,
         isDisabled && styles.disabled,
       ]}
@@ -83,21 +78,10 @@ export function ThemedButton({
       {loading ? (
         <ActivityIndicator size="small" color={labelColor} />
       ) : (
-        <View
-          style={[styles.content, iconOnly && styles.iconOnly]}
-          pointerEvents="none"
-        >
-          {leadingIcon && (
-            <View>
-              {leadingIcon(iconProps)}
-            </View>
-          )}
+        <View style={[styles.content, iconOnly && styles.iconOnly]} pointerEvents="none">
+          {leadingIcon && <View>{leadingIcon(iconProps)}</View>}
           <Text style={labelStyle}>{title}</Text>
-          {trailingIcon && (
-            <View>
-              {trailingIcon(iconProps)}
-            </View>
-          )}
+          {trailingIcon && <View>{trailingIcon(iconProps)}</View>}
         </View>
       )}
     </Pressable>
@@ -107,9 +91,9 @@ export function ThemedButton({
 const styles = StyleSheet.create({
   button: {
     borderWidth: 2,
-    borderColor: "transparent",
-    alignItems: "center",
-    justifyContent: "center",
+    borderColor: 'transparent',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   disabled: {
     opacity: 0.6,
@@ -118,11 +102,11 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   content: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: 8,
-    maxWidth: "100%",
+    maxWidth: '100%',
   },
   iconOnly: {
     gap: 0,
@@ -130,7 +114,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 14,
     flexShrink: 1,
-    textAlign: "center",
+    textAlign: 'center',
   },
 });
 
@@ -163,7 +147,7 @@ const buttonVariants = StyleSheet.create({
     backgroundColor: Colors.light.error,
   },
   outline: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderColor: Colors.light.primary,
   },
 });

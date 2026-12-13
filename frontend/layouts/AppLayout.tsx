@@ -1,29 +1,31 @@
-import type { ReactNode } from "react";
-import { ThemedView } from "@/components/ThemedView";
-import { Colors } from "@/constants/Colors";
-import { BlurView } from "expo-blur";
-import { Slot } from "expo-router";
-import { Platform, StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import type { ReactNode } from 'react';
+import { Colors } from '@/constants/Colors';
+import { BlurView } from 'expo-blur';
+import { Slot } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function AppLayout({ footer }: { footer: ReactNode }) {
   const insets = useSafeAreaInsets();
 
   return (
-    <ThemedView
-      type="middle"
-      style={{
-        flex: 1,
-        paddingTop: insets.top,
-        backgroundColor: Colors.light.background,
-      }}
+    <View
+      style={[
+        globalStyles.middle,
+        {
+          flex: 1,
+          paddingTop: insets.top,
+          backgroundColor: Colors.light.background,
+        },
+      ]}
     >
       <View
         style={{
           flex: 1,
-          width: "100%",
+          width: '100%',
           maxWidth: 500,
-          backgroundColor: "#FFF",
+          backgroundColor: '#FFF',
         }}
       >
         {/*{Platform.OS === "web" && (
@@ -41,20 +43,16 @@ export function AppLayout({ footer }: { footer: ReactNode }) {
         <View
           style={{
             flex: 1,
-            width: "100%",
-            backgroundColor: "#ffffff00",
+            width: '100%',
+            backgroundColor: '#ffffff00',
           }}
         >
-          <BlurView
-            intensity={999}
-            pointerEvents="none"
-            style={StyleSheet.absoluteFill}
-          />
+          <BlurView intensity={999} pointerEvents="none" style={StyleSheet.absoluteFill} />
           <AppNavigator />
         </View>
       </View>
       {footer}
-    </ThemedView>
+    </View>
   );
 }
 

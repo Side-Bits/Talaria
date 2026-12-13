@@ -1,30 +1,20 @@
-import { StyleSheet } from "react-native";
-import { Colors } from "@/constants/Colors";
-import type { FooterActionOptions } from "@/contexts/footerActionsContext";
-import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
-import { ThemedButton } from "./ThemedButton";
-import { ThemedView } from "./ThemedView";
+import { StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
+import { Colors } from '@/constants/Colors';
+import type { FooterActionOptions } from '@/contexts/footerActionsContext';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { ThemedButton } from './ThemedButton';
 
-export function FooterActions({
-  title,
-  onPress,
-  disabled,
-  loading,
-  id,
-}: FooterActionOptions) {
+export function FooterActions({ title, onPress, disabled, loading, id }: FooterActionOptions) {
   return (
-    <ThemedView type="gap" style={styles.footer}>
+    <View style={[globalStyles.gap, styles.footer]}>
       <ThemedButton
         style={styles.back}
         iconOnly
         onPress={() => router.back()}
         leadingIcon={() => (
-          <Ionicons
-            name="close-outline"
-            size={25}
-            color={Colors.light.navigationInactive}
-          />
+          <Ionicons name="close-outline" size={25} color={Colors.light.navigationInactive} />
         )}
       />
       <ThemedButton
@@ -36,21 +26,21 @@ export function FooterActions({
         disabled={disabled}
         loading={loading}
       />
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   footer: {
-    position: "absolute",
-    width: "100%",
+    position: 'absolute',
+    width: '100%',
     maxWidth: 450,
-    alignItems: "center",
+    alignItems: 'center',
     bottom: 0,
     gap: 8,
     paddingBottom: 32,
     paddingHorizontal: 16,
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
   },
   container: {
     flex: 1,
@@ -59,7 +49,7 @@ const styles = StyleSheet.create({
     padding: 6,
     gap: 6,
     borderRadius: 24,
-    alignItems: "stretch",
+    alignItems: 'stretch',
     backgroundColor: Colors.light.primary,
   },
   back: {
@@ -68,7 +58,7 @@ const styles = StyleSheet.create({
     padding: 6,
     gap: 6,
     borderRadius: 50,
-    alignItems: "stretch",
+    alignItems: 'stretch',
     backgroundColor: Colors.light.navigationBackground,
     borderColor: Colors.light.background
   },

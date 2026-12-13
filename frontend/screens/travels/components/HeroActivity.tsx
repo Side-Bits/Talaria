@@ -1,6 +1,6 @@
 import { Colors } from '@/constants/Colors';
-import { ThemedView } from '../../../components/ThemedView';
 import { ImageBackground, StyleSheet, View } from 'react-native';
+import { globalStyles } from '@/constants/Global';
 import { getImageBase64 } from '@/scripts/ImageScripts';
 
 type Props = {
@@ -9,7 +9,7 @@ type Props = {
 
 export function HeroActivity({ image }: Props) {
   return (
-    <ThemedView type='left' style={styles.conteiner}>
+    <View style={[globalStyles.left, styles.conteiner]}>
       {image ? (
         <ImageBackground
           source={{ uri: getImageBase64(image) }}
@@ -19,7 +19,7 @@ export function HeroActivity({ image }: Props) {
       ) : (
         <View style={styles.banner}></View>
       )}
-    </ThemedView>
+    </View>
   );
 }
 
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     borderWidth: 1,
     borderColor: Colors.light.border,
-    backgroundColor: '#FCFCFC'
+    backgroundColor: '#FCFCFC',
   },
   banner: {
     width: '100%',

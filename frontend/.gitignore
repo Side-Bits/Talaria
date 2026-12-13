@@ -31,6 +31,11 @@ yarn-error.*
 # local env files
 .env*.local
 
+# share editor formatting settings
+!.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
 # typescript
 *.tsbuildinfo
 
