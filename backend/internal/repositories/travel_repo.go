@@ -39,7 +39,7 @@ func (r *TravelRepository) GetTravels(ctx context.Context, userID int64) (map[st
 		-- WHERE n <= 5
 		ORDER BY tag, start_date ASC;
 	`, userID)
-	
+
 	if err != nil {
 		return nil, err
 	}
@@ -135,4 +135,34 @@ func (r *TravelRepository) DeleteTravel(ctx context.Context, travelID int64) err
 	}
 
 	return nil
+}
+
+func (r *TravelRepository) GetTravelParticipants(ctx context.Context, travelID int64, search string) ([]models.TravelParticipant, error) {
+	rows, err := r.db.Query(ctx, `
+		SELECT u.id_user,
+			u.username,
+			COALESCE(c.image, '')
+		FROM users AS u
+		INNER JOIN clients AS c ON c.id_user = u.id_user
+	`)
+
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	participants := make([]models.TravelParticipant, 0)
+	for rows.Next() {
+		var participant models.TravelParticipant
+		if err := rows.Scan(&participant.ID, &participant.Username, &participant.Image); err != nil {
+			return nil, err
+		}
+		participants = append(participants, participant)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return participants, nil
 }

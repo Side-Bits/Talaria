@@ -13,3 +13,9 @@ type Travel struct {
 	Description string   	`json:"description"`
 	Image       string   	`json:"image"`
 }
+
+type TravelParticipant struct {
+	ID       int64  `json:"id_user"`
+	Username string `json:"username"`
+	Image    string `json:"image"`
+}

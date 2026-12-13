@@ -219,14 +219,14 @@ export const ThemedDate = forwardRef<TextInput, ThemedDateProps>(function Themed
 });
 
 const styles = StyleSheet.create({
-  control: {
-    backgroundColor: Colors.light.surface,
-    minHeight: 44,
-    paddingHorizontal: 4,
-  },
-  input: {
-    fontSize: 14,
-    paddingHorizontal: 2,
-    paddingVertical: 6,
-  },
+    control: {
+        backgroundColor: Colors.light.surface,
+        minHeight: 32,
+        paddingHorizontal: 4,
+    },
+    input: {
+        fontSize: 14,
+        paddingHorizontal: 2,
+        paddingVertical: 6,
+    },
 });

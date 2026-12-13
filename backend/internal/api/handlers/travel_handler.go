@@ -155,3 +155,37 @@ func (h *TravelHandler) DeleteTravel(c *gin.Context) {
 
 	c.Status(http.StatusNoContent)
 }
+
+func (h *TravelHandler) GetTravelParticipants(c *gin.Context) {
+	var req struct {
+		Search string `json:"search"`
+	}
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		respondBadRequest(c, "invalid request body", err)
+		return
+	}
+
+	_, ok := middleware.GetUserIDOrAbort(c)
+	if !ok {
+		return
+	}
+
+	/*travelID, ok := parseTravelID(c)
+		if !ok {
+			return
+	}*/
+
+	participants, err := h.travelService.GetTravelParticipants(c.Request.Context(), 0, req.Search)
+	if err != nil {
+		/*if errors.Is(err, pgx.ErrNoRows) {
+			respondNotFound(c, "travel not found", err)
+			return
+		}*/
+
+		respondInternalError(c, "failed to get travel participants", err)
+		return
+	}
+
+	c.JSON(http.StatusOK, participants)
+}

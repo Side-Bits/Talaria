@@ -91,14 +91,14 @@ export function ActivityDetailsScreen() {
             </View>
             <View style={{ width: '100%', marginBottom: 12 }}>
               <ThemedText type="underlined">People</ThemedText>
-              <Participants editable={false} size={40} data={{}} />
+              <Participants size={40} data={{}} />
             </View>
             {/*<View style={{ width: '100%', marginBottom: 12, }}>
-                            <ThemedText type="underlined">Others</ThemedText>
-                        </View>
-                        <View style={{ width: '100%', marginBottom: 12, }}>
-                            <ThemedText type="underlined">Documents</ThemedText>
-                        </View>*/}
+                <ThemedText type="underlined">Others</ThemedText>
+            </View>
+            <View style={{ width: '100%', marginBottom: 12, }}>
+                <ThemedText type="underlined">Documents</ThemedText>
+            </View>*/}
           </View>
           <View style={{ height: 103, width: '100%' }} />
         </>

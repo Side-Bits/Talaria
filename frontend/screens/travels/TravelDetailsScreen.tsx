@@ -67,7 +67,7 @@ export function TravelDetailsScreen() {
         />
       ) : state.data.Going.length === 0 && state.data.Done.length === 0 ? (
         <>
-          <ImageGallery />
+          {/*<ImageGallery />*/}
           <View style={[globalStyles.center, styles.feedback]}>
             <ThemedText type="subtitle">Every journey tells a story</ThemedText>
             <ThemedText textMuted={true}>Your next adventure starts with a plan</ThemedText>

@@ -65,7 +65,8 @@ func (rt *Router) setupPrivateRoutes(r *gin.Engine) {
 		api.POST("/travels/create", rt.travelHandler.CreateTravel)
 		api.GET("/travels/:travel_id", rt.travelHandler.GetTravelByID)
 		api.POST("/travels/delete/:travel_id", rt.travelHandler.DeleteTravel)
-		
+		api.POST("/travels/:travel_id/participants", rt.travelHandler.GetTravelParticipants)
+
 		// Activities
 		api.GET("/travels/:travel_id/activities", rt.activityHandler.GetActivities)
 		api.POST("/travels/:travel_id/activities/create", rt.activityHandler.CreateActivity)
