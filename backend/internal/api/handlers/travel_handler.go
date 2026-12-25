@@ -6,6 +6,7 @@ import (
 
 	"talaria/internal/api/middleware"
 	"talaria/internal/domain/models"
+	"talaria/internal/pkgs/utils"
 	"talaria/internal/services"
 
 	"github.com/gin-gonic/gin"
