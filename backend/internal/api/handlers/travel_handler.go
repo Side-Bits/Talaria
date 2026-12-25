@@ -171,12 +171,9 @@ func (h *TravelHandler) GetTravelParticipants(c *gin.Context) {
 		return
 	}
 
-	/*travelID, ok := parseTravelID(c)
-		if !ok {
-			return
-	}*/
+	travelID, err := utils.ParsePositiveInt64Param(c, "travel_id")
 
-	participants, err := h.travelService.GetTravelParticipants(c.Request.Context(), 0, req.Search)
+	participants, err := h.travelService.GetTravelParticipants(c.Request.Context(), travelID, req.Search)
 	if err != nil {
 		/*if errors.Is(err, pgx.ErrNoRows) {
 			respondNotFound(c, "travel not found", err)

@@ -89,10 +89,14 @@ export function ActivityDetailsScreen() {
                 <ThemedText type="small">{state.data.price}</ThemedText>
               </View>
             </View>
-            <View style={{ width: '100%', marginBottom: 12 }}>
+            {/*<View style={{ width: '100%', marginBottom: 12 }}>
               <ThemedText type="underlined">People</ThemedText>
-              <Participants size={40} data={{}} />
-            </View>
+              <Participants
+                size={40}
+                data={{}}
+                seeProfile={true}
+              />
+            </View>*/}
             {/*<View style={{ width: '100%', marginBottom: 12, }}>
                 <ThemedText type="underlined">Others</ThemedText>
             </View>

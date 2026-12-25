@@ -20,6 +20,8 @@ import { useToast } from '@/hooks/useToast';
 import { useFooterAction } from '@/contexts/footerActionsContext';
 import { PopParticipants } from './components/PopParticipants';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSession } from '@/contexts/authContext';
+import { useProfile } from '@/hooks/useProfile';
 
 export function setImage(asset: DocumentPickerAsset | null) {
   if (!asset) {
@@ -36,6 +38,8 @@ export function setImage(asset: DocumentPickerAsset | null) {
 }
 
 export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
+  const { user } = useSession();
+  const { state: profileState } = useProfile();
   const {
     control,
     handleSubmit,
@@ -189,10 +193,20 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
             People
           </ThemedText>
           <Participants
-            editable={true}
             onPress={() => setOpenPop((isOpen) => !isOpen)}
             size={45}
-            data={{}}
+            data={
+              user
+                ? {
+                    [user.id]: {
+                      id_client: user.id,
+                      username: user.username,
+                      background: profileState.status === 'success' ? profileState.data.image : undefined,
+                    }
+                  }
+                : {}
+            }
+            seeProfile={true}
           />
         </View>
       </KeyboardAwareScrollView>

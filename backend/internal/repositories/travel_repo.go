@@ -137,14 +137,19 @@ func (r *TravelRepository) DeleteTravel(ctx context.Context, travelID int64) err
 	return nil
 }
 
-func (r *TravelRepository) GetTravelParticipants(ctx context.Context, travelID int64, search string) ([]models.TravelParticipant, error) {
-	rows, err := r.db.Query(ctx, `
+func (r *TravelRepository) GetTravelParticipants(ctx context.Context, travelID int64, _ string) ([]models.TravelParticipant, error) {
+	query := `
 		SELECT u.id_user,
 			u.username,
 			COALESCE(c.image, '')
 		FROM users AS u
 		INNER JOIN clients AS c ON c.id_user = u.id_user
-	`)
+		LEFT JOIN clients_travels AS ct ON
+			ct.id_user = c.id_user AND
+			ct.id_travel = $1
+		WHERE $1 = 0 OR ct.id_travel IS NOT NULL
+	`
+	rows, err := r.db.Query(ctx, query, travelID)
 
 	if err != nil {
 		return nil, err

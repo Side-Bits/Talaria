@@ -146,7 +146,12 @@ export function ActivityEditorScreen() {
           <ThemedText type="small" textMuted={true} style={{ marginBottom: 6, width: '100%' }}>
             People
           </ThemedText>
-          <Participants editable={true} size={40} data={{}} />
+          <Participants
+            editable={true}
+            size={40}
+            data={{}}
+            seeProfile={true}
+          />
         </View>*/}
       </View>
       <View style={{ height: 103, width: '100%' }} />

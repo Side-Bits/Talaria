@@ -15,16 +15,14 @@ type Props = {
   size: number;
   data: Record<string, Participant>;
   seeUsernames?: Boolean;
-  seeProfile?: Boolean;
+  seeProfile: Boolean;
 };
 
 export function Participants({ onPress, size, data = {}, seeUsernames, seeProfile }: Props) {
-  // Add user sesion if exist
   const { user } = useSession();
-  const participants = [
-    // ...(user ? [{ id_client: user.id, username: user.username }] : []),
-    ...Object.values(data).filter((participant) => participant.id_client !== user?.id),
-  ];
+  const participants = seeProfile
+    ? Object.values(data)
+    : Object.values(data).filter((participant) => participant.id_client !== user?.id);
 
   return (
     <View style={globalStyles.row}>
@@ -39,6 +37,7 @@ export function Participants({ onPress, size, data = {}, seeUsernames, seeProfil
           <IconProfile
             size={size}
             letter={participant?.username ? participant.username.charAt(0).toUpperCase() : ' '}
+            image={participant?.background}
           />
           {seeUsernames && ( <ThemedText type="center" textMuted={true} numberOfLines={1} ellipsizeMode="tail" style={{ maxWidth: 50, paddingHorizontal: 2 }} > @{participant.username} </ThemedText> )}
         </View>

@@ -15,6 +15,7 @@ import { ThemedButton } from '@/components/ThemedButton';
 import { Colors } from '@/constants/Colors';
 import { useActivities } from '@/hooks/useActivities';
 import { useTravel } from '@/hooks/useTravel';
+import { useTravelParticipants } from '@/hooks/useTravelParticipants';
 
 export function ActivitiesDetailsScreen() {
   const { travel_id, name } = useLocalSearchParams();
@@ -24,20 +25,30 @@ export function ActivitiesDetailsScreen() {
   const [day, setDay] = useState(0);
   const { state: activitiesState, retry: retryActivities } = useActivities(travelId);
   const { state: travelState, retry: retryTravel } = useTravel(travelId);
+  const { state: participantsState, retry: retryParticipants } = useTravelParticipants(travelId);
   const travel = travelState.status === 'success' ? travelState.data : undefined;
+  const participants = participantsState.status === 'success' ? participantsState.data : {};
   const travelDate = travel ? formatTravelDates(travel.start_date, travel.end_date) : '';
   const activity = activitiesState.status === 'success' ? activitiesState.data : [];
-  const isLoading = activitiesState.status === 'loading' || travelState.status === 'loading';
+
+  const isLoading =
+    activitiesState.status === 'loading' ||
+    travelState.status === 'loading' ||
+    participantsState.status === 'loading';
+
   const loadError =
     activitiesState.status === 'error'
       ? activitiesState.error
       : travelState.status === 'error'
         ? travelState.error
-        : undefined;
+        : participantsState.status === 'error'
+          ? participantsState.error
+          : undefined;
 
   const retry = () => {
     if (activitiesState.status === 'error') retryActivities();
     if (travelState.status === 'error') retryTravel();
+    if (participantsState.status === 'error') retryParticipants();
   };
 
   const handleCreateActivity = () => {
@@ -98,7 +109,11 @@ export function ActivitiesDetailsScreen() {
           <HeroActivity image={travel?.image} />
           <View style={[globalStyles.between, { marginBottom: 8 }]}>
             <ThemedText>{travelDate}</ThemedText>
-            <Participants editable={false} size={25} data={{}} />
+            <Participants
+              size={25}
+              data={participants}
+              seeProfile={true}
+            />
           </View>
           <ThemedText textMuted={true} style={styles.description}>
             {travel?.description}
