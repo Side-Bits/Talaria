@@ -18,7 +18,7 @@ export function generateAnchors(text?: string, onLinkError?: () => void) {
 
     return (
       <ThemedText
-        key={index}
+        key={"url" + index}
         type="link"
         onPress={() => {
           void Linking.openURL(url).catch(() => {
