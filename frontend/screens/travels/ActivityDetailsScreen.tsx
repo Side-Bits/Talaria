@@ -12,8 +12,11 @@ import { Colors } from '@/constants/Colors';
 import { ErrorCard } from '@/components/ErrorCard';
 import { useActivity } from '@/hooks/useActivity';
 import { globalStyles } from '@/constants/Global';
+import { generateAnchors } from '@/scripts/TextScripts';
+import { useToast } from '@/hooks/useToast';
 
 export function ActivityDetailsScreen() {
+  const { showToast } = useToast();
   const { travel_id, activity_id, name } = useLocalSearchParams();
   const travelId = Array.isArray(travel_id) ? travel_id[0] : travel_id;
   const activityId = Array.isArray(activity_id) ? activity_id[0] : activity_id;
@@ -64,14 +67,18 @@ export function ActivityDetailsScreen() {
               <IconCategory size={80} />
             </View>
             <ThemedText style={styles.description} textMuted={true}>
-              {state.data.description}
+              {generateAnchors(state.data.description, () =>
+                showToast({
+                  title: 'Error',
+                  message: 'Could not open link',
+                  variant: 'error',
+                }),
+              )}
             </ThemedText>
             <ThemedText type="underlined">Information</ThemedText>
             <View style={[globalStyles.list, globalStyles.simpleContainer, { marginBottom: 8 }]}>
               <View style={[globalStyles.between, { marginBottom: 8 }]}>
-                <ThemedText type="small" textMuted={true}>
-                  Date
-                </ThemedText>
+                <ThemedText type="small" textMuted={true}>Date</ThemedText>
                 <ThemedText type="small">
                   {formatActivityDates(state.data.start_date, state.data.end_date)}
                 </ThemedText>

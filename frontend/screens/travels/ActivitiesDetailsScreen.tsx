@@ -16,8 +16,11 @@ import { Colors } from '@/constants/Colors';
 import { useActivities } from '@/hooks/useActivities';
 import { useTravel } from '@/hooks/useTravel';
 import { useTravelParticipants } from '@/hooks/useTravelParticipants';
+import { generateAnchors } from '@/scripts/TextScripts';
+import { useToast } from '@/hooks/useToast';
 
 export function ActivitiesDetailsScreen() {
+  const { showToast } = useToast();
   const { travel_id, name } = useLocalSearchParams();
   const travelId = Array.isArray(travel_id) ? travel_id[0] : travel_id;
   const travelName = Array.isArray(name) ? name[0] : name;
@@ -30,6 +33,15 @@ export function ActivitiesDetailsScreen() {
   const participants = participantsState.status === 'success' ? participantsState.data : {};
   const travelDate = travel ? formatTravelDates(travel.start_date, travel.end_date) : '';
   const activity = activitiesState.status === 'success' ? activitiesState.data : [];
+  
+  const travelDescription =
+    generateAnchors(travel?.description, () =>
+    showToast({
+      title: 'Error',
+      message: 'Could not open link',
+      variant: 'error',
+    }),
+  );
 
   const isLoading =
     activitiesState.status === 'loading' ||
@@ -115,9 +127,11 @@ export function ActivitiesDetailsScreen() {
               seeProfile={true}
             />
           </View>
-          <ThemedText textMuted={true} style={styles.description}>
-            {travel?.description}
-          </ThemedText>
+          {travel?.description && (
+            <ThemedText textMuted={true} style={styles.description}>
+              {travelDescription}
+            </ThemedText>
+          )}
           {activity.length ? (
             uniqueDays.length > 1 && (
               <Tabs
