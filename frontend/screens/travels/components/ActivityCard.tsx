@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 8,
     backgroundColor: Colors.light.surface,
+    marginBottom: 8
   },
   box1: {
     // alignItems: 'center',
