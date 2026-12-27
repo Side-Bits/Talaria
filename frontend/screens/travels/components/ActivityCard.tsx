@@ -42,12 +42,12 @@ export function ActivityCard({ activity }: ActivityCardProps) {
     <Pressable style={styles.container} onPress={handlePress}>
       <View style={globalStyles.row}>
         <View style={styles.box1}>
-          <View style={styles.line} />
+          {/*<View style={styles.line} />*/}
           <IconCategory
             size={40}
             image={categories.find((category) => category.id === activity.id_category)?.image}
           />
-          <View style={styles.line} />
+          {/*<View style={styles.line} />*/}
         </View>
         <View style={[globalStyles.list, styles.box2]}>
           <ThemedText type="default" textMuted={true}>
@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.surface,
   },
   box1: {
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    // alignItems: 'center',
+    // justifyContent: 'space-between',
     marginRight: 8,
   },
   box2: {
@@ -78,10 +78,10 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 8,
   },
-  line: {
+  /*line: {
     width: 1,
     height: 10,
     borderLeftWidth: 1.5,
-    borderLeftColor: '#FBFBFB',
-  },
+    borderLeftColor: '#000',
+  },*/
 });
