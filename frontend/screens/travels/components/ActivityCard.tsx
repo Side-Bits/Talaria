@@ -12,6 +12,19 @@ type ActivityCardProps = {
   activity: Activity;
 };
 
+const categories = [
+  { id: 1, image: require('../../../assets/images/categories/activities.png') },
+  { id: 2, image: require('../../../assets/images/categories/explore.png') },
+  { id: 3, image: require('../../../assets/images/categories/food.png') },
+  { id: 4, image: require('../../../assets/images/categories/nature.png') },
+  { id: 5, image: require('../../../assets/images/categories/nightlife.png') },
+  { id: 6, image: require('../../../assets/images/categories/planning.png') },
+  { id: 7, image: require('../../../assets/images/categories/relax.png') },
+  { id: 8, image: require('../../../assets/images/categories/shopping.png') },
+  { id: 9, image: require('../../../assets/images/categories/stay.png') },
+  { id: 10, image: require('../../../assets/images/categories/transport.png') },
+];
+
 export function ActivityCard({ activity }: ActivityCardProps) {
   const router = useRouter();
 
@@ -30,7 +43,10 @@ export function ActivityCard({ activity }: ActivityCardProps) {
       <View style={globalStyles.row}>
         <View style={styles.box1}>
           <View style={styles.line} />
-          <IconCategory size={40} />
+          <IconCategory
+            size={40}
+            image={categories.find((category) => category.id === activity.id_category)?.image}
+          />
           <View style={styles.line} />
         </View>
         <View style={[globalStyles.list, styles.box2]}>
@@ -53,7 +69,7 @@ const styles = StyleSheet.create({
   box1: {
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginRight: 16,
+    marginRight: 8,
   },
   box2: {
     flex: 1,

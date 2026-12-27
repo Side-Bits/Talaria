@@ -14,7 +14,6 @@ import { activitySchema } from '@/schemas/activity.schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useCallback, useEffect, useMemo } from 'react';
-import { Participants } from '@/components/Participants';
 
 export function ActivityEditorScreen() {
   const { travel_id, activity_id } = useLocalSearchParams();
@@ -25,6 +24,7 @@ export function ActivityEditorScreen() {
     control,
     handleSubmit,
     reset,
+    setValue,
     trigger,
     watch,
     formState: { isSubmitting },
@@ -37,6 +37,7 @@ export function ActivityEditorScreen() {
   });
 
   const activityName = watch('name');
+  const activityCategory = watch('id_category');
 
   const handleActivity = useCallback(
     async (activity: Activity) => {
@@ -80,7 +81,10 @@ export function ActivityEditorScreen() {
     <View style={globalStyles.left}>
       <Header button_back={true} label={!activityId ? 'Create activity' : (activityName ?? ' ')} />
       <View style={globalStyles.left}>
-        <Categories />
+        <Categories
+          activeTab={activityCategory}
+          onTabChange={(categoryId) => setValue('id_category', categoryId)}
+        />
         <FormInput
           control={control}
           trigger={trigger}

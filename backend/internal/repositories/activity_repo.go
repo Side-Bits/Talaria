@@ -21,6 +21,7 @@ func (r *ActivityRepository) GetActivities(ctx context.Context, travelID int64) 
 	rows, err := r.db.Query(ctx, `
 		SELECT a.id_activity,
 			a.id_travel,
+			a.id_category,
 			a.name,
 			a.description,
 			a.location,
@@ -44,6 +45,7 @@ func (r *ActivityRepository) GetActivities(ctx context.Context, travelID int64) 
 		if err := rows.Scan(
 			&activity.ID,
 			&activity.Id_travel,
+			&activity.Id_category,
 			&activity.Name,
 			&activity.Description,
 			&activity.Location,
@@ -62,8 +64,8 @@ func (r *ActivityRepository) GetActivities(ctx context.Context, travelID int64) 
 
 func (r *ActivityRepository) CreateActivity(ctx context.Context, activity models.Activity) (int64, error) {
 	query := `
-        INSERT INTO activities (id_travel, name, description, location, start_date, end_date)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        INSERT INTO activities (id_travel, id_category, name, description, location, start_date, end_date)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
 		RETURNING id_activity
 	`
 
@@ -72,6 +74,7 @@ func (r *ActivityRepository) CreateActivity(ctx context.Context, activity models
 	err := r.db.QueryRow(
 		ctx, query,
 		activity.Id_travel,
+		activity.Id_category,
 		activity.Name,
 		activity.Description,
 		activity.Location,
@@ -98,6 +101,7 @@ func (r *ActivityRepository) GetActivity(ctx context.Context, userID int64, trav
 		SELECT
 			a.id_activity,
 			a.id_travel,
+			a.id_category,
 			a.name,
 			a.description,
 			a.location,
@@ -115,6 +119,7 @@ func (r *ActivityRepository) GetActivity(ctx context.Context, userID int64, trav
 	err := r.db.QueryRow(ctx, query, userID, travelID, activityID).Scan(
 		&activity.ID,
 		&activity.Id_travel,
+		&activity.Id_category,
 		&activity.Name,
 		&activity.Description,
 		&activity.Location,

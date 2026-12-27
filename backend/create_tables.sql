@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS travels (
 CREATE TABLE IF NOT EXISTS activities (
     id_activity BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     id_travel   BIGINT NOT NULL REFERENCES travels(id_travel) ON DELETE CASCADE,
+    id_category INT DEFAULT 0,
     name        VARCHAR(64) NOT NULL,
     description TEXT,
     location    VARCHAR(128),

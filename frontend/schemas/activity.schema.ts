@@ -6,6 +6,7 @@ export const activitySchema = z
   .object({
     id: z.number(),
     id_travel: z.number(),
+    id_category: z.number(),
     name: z.string().trim().min(1, { error: 'Activity name is required' }),
     description: z.string(),
     location: z.string(),

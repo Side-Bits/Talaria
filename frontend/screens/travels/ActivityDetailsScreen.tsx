@@ -15,13 +15,25 @@ import { globalStyles } from '@/constants/Global';
 import { generateAnchors } from '@/scripts/TextScripts';
 import { useToast } from '@/hooks/useToast';
 
+const categories = [
+  { id: 1, image: require('../../assets/images/categories/activities.png') },
+  { id: 2, image: require('../../assets/images/categories/explore.png') },
+  { id: 3, image: require('../../assets/images/categories/food.png') },
+  { id: 4, image: require('../../assets/images/categories/nature.png') },
+  { id: 5, image: require('../../assets/images/categories/nightlife.png') },
+  { id: 6, image: require('../../assets/images/categories/planning.png') },
+  { id: 7, image: require('../../assets/images/categories/relax.png') },
+  { id: 8, image: require('../../assets/images/categories/shopping.png') },
+  { id: 9, image: require('../../assets/images/categories/stay.png') },
+  { id: 10, image: require('../../assets/images/categories/transport.png') },
+];
+
 export function ActivityDetailsScreen() {
   const { showToast } = useToast();
   const { travel_id, activity_id, name } = useLocalSearchParams();
   const travelId = Array.isArray(travel_id) ? travel_id[0] : travel_id;
   const activityId = Array.isArray(activity_id) ? activity_id[0] : activity_id;
   const activityName = Array.isArray(name) ? name[0] : name;
-
   const { state, retry } = useActivity(travelId, activityId);
 
   const handleActivity = async () => {
@@ -63,9 +75,14 @@ export function ActivityDetailsScreen() {
       ) : (
         <>
           <View style={globalStyles.left}>
-            <View style={[globalStyles.left, { alignItems: 'center', marginBottom: 16 }]}>
-              <IconCategory size={80} />
-            </View>
+            {state.data.id_category != null && state.data.id_category !== 0 && (
+              <View style={[globalStyles.left, { alignItems: 'center', marginBottom: 16 }]}>
+                <IconCategory
+                  size={80}
+                  image={categories.find((category) => category.id === state.data.id_category)?.image}
+                />
+              </View>
+            )}
             <ThemedText style={styles.description} textMuted={true}>
               {generateAnchors(state.data.description, () =>
                 showToast({

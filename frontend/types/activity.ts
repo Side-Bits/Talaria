@@ -3,6 +3,7 @@ const today = new Date();
 export interface Activity {
   id: number;
   id_travel: number;
+  id_category: number;
   name: string;
   description: string;
   location: string;
@@ -15,6 +16,7 @@ export interface Activity {
 export const DEFAULT_ACTIVITY = {
   id: 0,
   id_travel: 0,
+  id_category: 0,
   name: '',
   description: '',
   location: '',

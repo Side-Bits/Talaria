@@ -165,7 +165,7 @@ export function ActivitiesDetailsScreen() {
                 <React.Fragment key={item.id}>
                   {uniqueDays.length > 1 &&
                     item.start_date.slice(0, 10) !== arr[i - 1]?.start_date.slice(0, 10) && (
-                      <ThemedText type="underlined" style={{ marginLeft: 60 }}>
+                      <ThemedText type="underlined" style={{ marginLeft: 52 }}>
                         {formatDate(item.start_date)}
                       </ThemedText>
                     )}
