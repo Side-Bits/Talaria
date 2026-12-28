@@ -14,6 +14,7 @@ import {
   Pressable,
   Platform,
 } from 'react-native';
+import '../constants/Styles.css';
 
 export type FormInputType = 'text' | 'email' | 'password';
 export type FormInputLabelMode = 'static' | 'floating' | 'placeholder';

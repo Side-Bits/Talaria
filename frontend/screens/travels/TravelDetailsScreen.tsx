@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { globalStyles } from '@/constants/Global';
 import { Header } from '@/components/Header';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedButton } from '@/components/ThemedButton';
+import { InformationCard } from '@/components/InformationCard';
 import { Colors } from '@/constants/Colors';
 import { ErrorCard } from '@/components/ErrorCard';
 import { useTravels } from '@/hooks/useTravels';
@@ -68,16 +68,12 @@ export function TravelDetailsScreen() {
       ) : state.data.Going.length === 0 && state.data.Done.length === 0 ? (
         <>
           {/*<ImageGallery />*/}
-          <View style={[globalStyles.center, styles.feedback]}>
-            <ThemedText type="subtitle">Every journey tells a story</ThemedText>
-            <ThemedText textMuted={true}>Your next adventure starts with a plan</ThemedText>
-            <ThemedButton
-              title="Create an travel"
-              width="auto"
-              size="sm"
-              onPress={() => router.push('/(app)/(editor)/travels/create')}
-            />
-          </View>
+          <InformationCard
+            title="Every journey tells a story"
+            description="Your next adventure starts with a plan"
+            buttonTitle="Create a trip"
+            onPress={() => router.push('/(app)/(editor)/travels/create')}
+          />
           <View style={styles.bottomSpacer} />
         </>
       ) : (

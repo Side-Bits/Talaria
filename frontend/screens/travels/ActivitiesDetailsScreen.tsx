@@ -11,7 +11,7 @@ import { Participants } from '@/components/Participants';
 import { deleteTravel } from '@/services/api/travel';
 import { formatDate, formatTravelDates } from '@/scripts/DataScripts';
 import { ErrorCard } from '@/components/ErrorCard';
-import { ThemedButton } from '@/components/ThemedButton';
+import { InformationCard } from '@/components/InformationCard';
 import { Colors } from '@/constants/Colors';
 import { useActivities } from '@/hooks/useActivities';
 import { useTravel } from '@/hooks/useTravel';
@@ -145,18 +145,12 @@ export function ActivitiesDetailsScreen() {
               />
             )
           ) : (
-            <View style={[globalStyles.center, styles.feedback]}>
-              <ThemedText type="subtitle">Start your itinerary</ThemedText>
-              <ThemedText textMuted={true}>
-                Add your first activity to start planning your trip
-              </ThemedText>
-              <ThemedButton
-                title="Create an activity"
-                width="auto"
-                size="sm"
-                onPress={handleCreateActivity}
-              />
-            </View>
+            <InformationCard
+              title="Start your itinerary"
+              description="Add your first activity to start planning your trip"
+              buttonTitle="Create an activity"
+              onPress={handleCreateActivity}
+            />
           )}
           <View style={globalStyles.left}>
             {activity
