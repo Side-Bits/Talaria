@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 4,
     },
     input: {
-        fontSize: 14,
+        fontSize: 16,
         paddingHorizontal: 2,
         paddingVertical: 6,
     },
