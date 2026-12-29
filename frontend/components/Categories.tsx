@@ -11,7 +11,7 @@ type Category = {
 };
 
 const categories: Category[] = [
-  { id: 0, name: 'Default' },
+  { id: 0, name: 'Default', image: require('../assets/images/categories/default.png')},
   { id: 1, name: 'Activities', image: require('../assets/images/categories/activities.png') },
   { id: 2, name: 'Explore', image: require('../assets/images/categories/explore.png') },
   { id: 3, name: 'Food', image: require('../assets/images/categories/food.png') },

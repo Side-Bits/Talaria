@@ -17,13 +17,13 @@ type Props = {
 
 export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
   const tabs = Object.entries(data);
-  const hasMoreThanFourTabs = tabs.length > 4;
+  const hasMoreThanFiveTabs = tabs.length > 5;
   const tabItems = tabs.map(([key, tab]) => (
     <View
       key={key}
       style={[
         globalStyles.center,
-        scroll ? (hasMoreThanFourTabs ? styles.scrollTab : styles.flexTab) : undefined,
+        scroll ? (hasMoreThanFiveTabs ? styles.scrollTab : styles.flexTab) : undefined,
       ]}
     >
       <ThemedText
@@ -99,5 +99,5 @@ const styles = StyleSheet.create({
   active: {
     backgroundColor: Colors.light.navigationActive,
     color: Colors.light.onNavigationActive,
-  },
+  }
 });
