@@ -27,6 +27,9 @@ export const Colors = {
     iconBackground: '#F7F7F7',
     onIcon: '#D3D3D3',
 
+    // Loading skeleton
+    skeleton: '#F7F7F7',
+
     // Status / Feedback
     success: '#58B87B',
     onSuccess: '#FFF',
@@ -64,6 +67,9 @@ export const Colors = {
     // Icons
     iconBackground: '#252825',
     onIcon: '#6E736E',
+
+    // Loading skeleton
+    skeleton: '#252825',
 
     // Status / Feedback
     success: '#6BCB8E',

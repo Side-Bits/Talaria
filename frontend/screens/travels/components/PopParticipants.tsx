@@ -1,4 +1,4 @@
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Colors } from '@/constants/Colors';
 import { globalStyles } from '@/constants/Global';
 import { Participants } from '@/components/Participants';
@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { useEffect, useState } from 'react';
 import { useTravelParticipants } from '@/hooks/useTravelParticipants';
+import { useToast } from '@/hooks/useToast';
 
 type Props = {
     id_travel?: string;
@@ -15,14 +16,18 @@ type Props = {
 
 export function PopParticipants({ id_travel, onClose }: Props) {
     const [search, setSearch] = useState('');
+    const { showToast } = useToast();
     const { state } = useTravelParticipants(id_travel, search);
 
     useEffect(() => {
         if (state.status === 'error' && id_travel) {
-            console.error(state.error);
-            Alert.alert('Error', 'Failed to fetch travel participants');
+            showToast({
+                title: 'Error',
+                message: 'Failed to fetch travel participants',
+                variant: 'error',
+            });
         }
-    }, [id_travel, state]);
+    }, [id_travel, showToast, state]);
 
     return (
         <GlassOverlay>
@@ -38,19 +43,32 @@ export function PopParticipants({ id_travel, onClose }: Props) {
                         />
                     </Pressable>
                 </View>
-                {/*<TextInputField
-                    label='Search'
-                    containerStyle={{ marginBottom: 8 }}
-                    value={search}
-                    onChangeText={setSearch}
-                />*/}
                 <View style={[globalStyles.left]}>
-                    <Participants
-                        size={40}
-                        data={state.status === 'success' ? state.data : {}}
-                        seeUsernames={true}
-                        seeProfile={false}
-                    />
+                    {state.status === 'success' ? (
+                        <Participants
+                            size={40}
+                            data={state.data}
+                            seeUsernames={true}
+                            seeProfile={false}
+                        />
+                    ) : state.status === 'loading' ? (
+                        <View style={globalStyles.row}>
+                            <View style={styles.participantSkeleton}>
+                                <View style={styles.boxSkeleton}></View>
+                                <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={[styles.textSkeleton, { width: 50, paddingHorizontal: 2 }]} ></ThemedText>
+                            </View>
+                            <View style={styles.participantSkeleton}>
+                                <View style={styles.boxSkeleton}></View>
+                                <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={[styles.textSkeleton, { width: 50, paddingHorizontal: 2 }]} ></ThemedText>
+                            </View>
+                            <View style={styles.participantSkeleton}>
+                                <View style={styles.boxSkeleton}></View>
+                                <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={[styles.textSkeleton, { width: 50, paddingHorizontal: 2 }]} ></ThemedText>
+                            </View>
+                        </View>
+                    ) :
+                        <View>2</View>
+                    }
                 </View>
             </View>
         </GlassOverlay>
@@ -74,5 +92,21 @@ const styles = StyleSheet.create({
     icon: {
         padding: 4,
         color: Colors.light.onBackground,
+    },
+    participantSkeleton: {
+        width: 50,
+        alignItems: 'center',
+    },
+    boxSkeleton: {
+        width: 40,
+        height: 40,
+        borderRadius: 50,
+        backgroundColor: Colors.light.skeleton,
+    },
+    textSkeleton: {
+        maxWidth: 35,
+        height: 10,
+        marginVertical: 3,
+        backgroundColor: Colors.light.skeleton,
     }
 });

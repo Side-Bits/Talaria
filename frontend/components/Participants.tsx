@@ -39,7 +39,7 @@ export function Participants({ onPress, size, data = {}, seeUsernames, seeProfil
             letter={participant?.username ? participant.username.charAt(0).toUpperCase() : ' '}
             image={participant?.background}
           />
-          {seeUsernames && ( <ThemedText type="center" textMuted={true} numberOfLines={1} ellipsizeMode="tail" style={{ maxWidth: 50, paddingHorizontal: 2 }} > @{participant.username} </ThemedText> )}
+          {seeUsernames && ( <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={{ width: 50, paddingHorizontal: 2 }} > @{participant.username} </ThemedText> )}
         </View>
       ))}
       {onPress && (
