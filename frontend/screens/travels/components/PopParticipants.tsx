@@ -19,6 +19,13 @@ export function PopParticipants({ id_travel, onClose }: Props) {
     const { showToast } = useToast();
     const { state } = useTravelParticipants(id_travel, search);
 
+    const participantsSkeleton = Array.from({ length: 3 }, (_, index) => (
+        <View style={styles.participantSkeleton}>
+            <View style={styles.boxSkeleton}></View>
+            <ThemedText style={styles.textSkeleton} ></ThemedText>
+        </View>
+    ));
+
     useEffect(() => {
         if (state.status === 'error' && id_travel) {
             showToast({
@@ -52,20 +59,7 @@ export function PopParticipants({ id_travel, onClose }: Props) {
                             seeProfile={false}
                         />
                     ) : state.status === 'loading' ? (
-                        <View style={globalStyles.row}>
-                            <View style={styles.participantSkeleton}>
-                                <View style={styles.boxSkeleton}></View>
-                                <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={[styles.textSkeleton, { width: 50, paddingHorizontal: 2 }]} ></ThemedText>
-                            </View>
-                            <View style={styles.participantSkeleton}>
-                                <View style={styles.boxSkeleton}></View>
-                                <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={[styles.textSkeleton, { width: 50, paddingHorizontal: 2 }]} ></ThemedText>
-                            </View>
-                            <View style={styles.participantSkeleton}>
-                                <View style={styles.boxSkeleton}></View>
-                                <ThemedText type="center" textMuted numberOfLines={1} ellipsizeMode="tail" style={[styles.textSkeleton, { width: 50, paddingHorizontal: 2 }]} ></ThemedText>
-                            </View>
-                        </View>
+                        <View style={globalStyles.row}>{participantsSkeleton}</View>
                     ) :
                         <View>2</View>
                     }
@@ -104,9 +98,9 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.light.skeleton,
     },
     textSkeleton: {
-        maxWidth: 35,
+        width: 35,
         height: 10,
-        marginVertical: 3,
+        marginTop: 6,
         backgroundColor: Colors.light.skeleton,
     }
 });
