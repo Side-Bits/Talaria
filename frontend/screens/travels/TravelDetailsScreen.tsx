@@ -10,7 +10,6 @@ import { useTravels } from '@/hooks/useTravels';
 import { Tabs } from '@/components/Tabs';
 import { HeroTravel } from '@/screens/travels/components/HeroTravel';
 import { TravelCard } from './components/TravelCard';
-import { ImageGallery } from './components/ImageGallery';
 import { router } from 'expo-router';
 
 export function TravelDetailsScreen() {
@@ -67,7 +66,6 @@ export function TravelDetailsScreen() {
         />
       ) : state.data.Going.length === 0 && state.data.Done.length === 0 ? (
         <>
-          {/*<ImageGallery />*/}
           <InformationCard
             title="Every journey tells a story"
             description="Your next adventure starts with a plan"
