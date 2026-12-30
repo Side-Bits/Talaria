@@ -2,7 +2,7 @@ import { ThemedText } from '@/components/ThemedText';
 import { ThemedButton } from '@/components/ThemedButton';
 import { router } from 'expo-router';
 import { ThemedCheckbox } from '@/components/ThemedCheckbox';
-import { Alert, Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { globalStyles } from '@/constants/Global';
 import { useSession } from '@/contexts/authContext';
 import { FormInput } from '@/components/FormInput';
@@ -12,9 +12,11 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { ApiError } from '@/services/api';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useToast } from '@/hooks/useToast';
 
 export function SignUpScreen() {
   const { signUp } = useSession();
+  const { showToast } = useToast();
 
   const {
     control,
@@ -42,7 +44,11 @@ export function SignUpScreen() {
         password: credentials.password,
       });
     } catch (error) {
-      Alert.alert('Error', error instanceof ApiError ? error.message : 'Something went wrong');
+      showToast({
+        title: 'Error',
+        message: error instanceof ApiError ? error.message : 'Something went wrong',
+        variant: 'error',
+      });
     }
   };
 

@@ -5,7 +5,7 @@ import { ThemedText } from '@/components/ThemedText';
 import { FormInput } from '@/components/FormInput';
 import { ThemedButton } from '@/components/ThemedButton';
 import { ThemedCheckbox } from '@/components/ThemedCheckbox';
-import { Alert, Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { globalStyles } from '@/constants/Global';
 import { ApiError } from '@/services/api';
 import { loginSchema } from '@/schemas/auth.schema';
@@ -13,9 +13,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { KeyboardAwareScrollView, KeyboardToolbar } from 'react-native-keyboard-controller';
+import { useToast } from '@/hooks/useToast';
 
 export function SignInScreen() {
   const { signIn } = useSession();
+  const { showToast } = useToast();
 
   const {
     control,
@@ -38,7 +40,11 @@ export function SignInScreen() {
       await signIn(credentials);
       // Navigation handled automatically by auth routing
     } catch (error) {
-      Alert.alert('Error', error instanceof ApiError ? error.message : 'Something went wrong');
+      showToast({
+        title: 'Error',
+        message: error instanceof ApiError ? error.message : 'Something went wrong',
+        variant: 'error',
+      });
     }
   };
 
