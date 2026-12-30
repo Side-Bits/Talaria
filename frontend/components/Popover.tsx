@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.light.surface,
         borderWidth: 1,
         borderColor: Colors.light.border,
-        zIndex: 888,
+        zIndex: 900,
     },
     option: {
         flexDirection: 'row',

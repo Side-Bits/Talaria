@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { PressableProps } from 'react-native';
 
@@ -8,6 +8,7 @@ export type FooterActionOptions = {
   disabled?: boolean;
   loading?: boolean;
   id?: string;
+  replacement?: ReactNode;
 };
 
 type FooterActionSetter = Dispatch<SetStateAction<FooterActionOptions | null>>;
@@ -21,11 +22,11 @@ export function useFooterAction(action: FooterActionOptions) {
     throw new Error('useFooterAction must be used inside the editor layout');
   }
 
-  const { title, onPress, disabled, loading, id } = action;
+  const { title, onPress, disabled, loading, id, replacement } = action;
 
   useEffect(() => {
-    setFooterAction({ title, onPress, disabled, loading, id });
-  }, [setFooterAction, title, onPress, disabled, loading, id]);
+    setFooterAction({ title, onPress, disabled, loading, id, replacement });
+  }, [setFooterAction, title, onPress, disabled, loading, id, replacement]);
 
   useEffect(() => () => setFooterAction(null), [setFooterAction]);
 }

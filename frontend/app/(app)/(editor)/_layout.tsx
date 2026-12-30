@@ -5,10 +5,11 @@ import { useState } from 'react';
 
 export default function EditorLayout() {
   const [footerAction, setFooterAction] = useState<FooterActionOptions | null>(null);
-
+  const footer = footerAction ? footerAction.replacement ?? <FooterActions {...footerAction} /> : null;
+  
   return (
     <FooterActionsContext.Provider value={setFooterAction}>
-      <AppLayout footer={footerAction ? <FooterActions {...footerAction} /> : null} />
+      <AppLayout footer={footer} />
     </FooterActionsContext.Provider>
   );
 }

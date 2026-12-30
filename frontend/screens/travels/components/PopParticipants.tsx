@@ -37,32 +37,34 @@ export function PopParticipants({ id_travel, onClose }: Props) {
     }, [id_travel, showToast, state]);
 
     return (
-        <GlassOverlay>
-            <View style={[styles.popover, globalStyles.column, globalStyles.shadow, { userSelect: 'text' }]}>
-                <View style={[globalStyles.between, { marginBottom: 8 }]}>
-                    <ThemedText>Invite people</ThemedText>
-                    <Pressable onPress={onClose}>
-                        <Ionicons
-                            name={'close-outline'}
-                            size={20}
-                            style={styles.icon}
-                            color={Colors.light.onSurface}
-                        />
-                    </Pressable>
-                </View>
-                <View style={[globalStyles.left]}>
-                    {state.status === 'success' ? (
-                        <Participants
-                            size={40}
-                            data={state.data}
-                            seeUsernames={true}
-                            seeProfile={false}
-                        />
-                    ) : state.status === 'loading' ? (
-                        <View style={globalStyles.row}>{participantsSkeleton}</View>
-                    ) :
-                        <View>2</View>
-                    }
+        <GlassOverlay centerContent>
+            <View style={styles.container}>
+                <View style={[styles.popover, globalStyles.column, { userSelect: 'text' }]}>
+                    <View style={[globalStyles.between, { marginBottom: 8 }]}>
+                        <ThemedText>Invite people</ThemedText>
+                        <Pressable onPress={onClose}>
+                            <Ionicons
+                                name={'close-outline'}
+                                size={20}
+                                style={styles.icon}
+                                color={Colors.light.onSurface}
+                            />
+                        </Pressable>
+                    </View>
+                    <View style={[globalStyles.left]}>
+                        {state.status === 'success' ? (
+                            <Participants
+                                size={40}
+                                data={state.data}
+                                seeUsernames={true}
+                                seeProfile={false}
+                            />
+                        ) : state.status === 'loading' ? (
+                            <View style={globalStyles.row}>{participantsSkeleton}</View>
+                        ) :
+                            <View></View>
+                        }
+                    </View>
                 </View>
             </View>
         </GlassOverlay>
@@ -70,14 +72,18 @@ export function PopParticipants({ id_travel, onClose }: Props) {
 }
 
 const styles = StyleSheet.create({
-    popover: {
+    container: {
         position: 'absolute',
-        bottom: 100,
-        left: 0,
-        right: 0,
-        alignItems: 'stretch',
+        bottom: 0,
+        alignSelf: 'center',
+        width: '100%',
+        paddingHorizontal: 16,
+        paddingBottom: 32,
+        maxWidth: 450,
+    },
+    popover: {
+        width: '100%',
         padding: 16,
-        marginHorizontal: 16,
         borderRadius: 16,
         backgroundColor: Colors.light.surface,
         borderWidth: 1,

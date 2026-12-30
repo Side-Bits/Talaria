@@ -1,8 +1,10 @@
 import { View, StyleSheet, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { IconProfile } from './IconProfile';
 import { useSession } from '@/contexts/authContext';
 import { ThemedText } from './ThemedText';
 import { globalStyles } from '@/constants/Global';
+import { Colors } from '@/constants/Colors';
 
 type Participant = {
   id_client: number;
@@ -47,11 +49,9 @@ export function Participants({ onPress, size, data = {}, seeUsernames, seeProfil
           style={[styles.box, { marginLeft: participants.length === 0 ? 0 : -size * 0.25}]}
           onPress={onPress}
         >
-          <IconProfile
-            style={{ paddingBottom: 5 }}
-            size={size}
-            letter={'+'}
-          />
+          <View style={[styles.addIcon, { width: size, height: size }]}>
+            <Ionicons name="add-outline" size={size * 0.45} color={Colors.light.onIcon} />
+          </View>
         </Pressable>
       )}
     </View>
@@ -63,5 +63,14 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
-  }
+  },
+  addIcon: {
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 50,
+    backgroundColor: Colors.light.iconBackground,
+    borderWidth: 2,
+    borderColor: Colors.light.background,
+  },
 });

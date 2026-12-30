@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.light.background,
-    zIndex: 1000,
+    zIndex: 900,
   },
   image: {
     width: 100,

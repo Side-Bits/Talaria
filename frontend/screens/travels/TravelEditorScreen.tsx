@@ -121,6 +121,9 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
   );
 
   const submitTravel = useMemo(() => handleSubmit(handleTravel), [handleSubmit, handleTravel]);
+  const participantsOverlay = useMemo(() => openPop ? (<PopParticipants id_travel={travel_id} onClose={() => setOpenPop(false)} />) : null,
+    [openPop, travel_id]
+  );
 
   useFooterAction({
     title: 'Add',
@@ -128,6 +131,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
     onPress: submitTravel,
     disabled: isSubmitting,
     loading: isSubmitting,
+    replacement: participantsOverlay,
   });
 
   return (
@@ -211,7 +215,6 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
         </View>
       </KeyboardAwareScrollView>
       <View style={{ height: 103, width: '100%' }} />
-      {openPop && <PopParticipants id_travel={travel_id} onClose={() => setOpenPop(false)} />}
     </View>
   );
 }

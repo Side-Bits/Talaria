@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   container: {
     position: 'relative',
     width: '100%',
-    zIndex: 1,
+    zIndex: 100,
   },
   header: {
     width: '100%',
