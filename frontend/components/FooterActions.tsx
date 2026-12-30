@@ -14,7 +14,7 @@ export function FooterActions({ title, onPress, disabled, loading, id }: FooterA
         iconOnly
         onPress={() => router.back()}
         leadingIcon={() => (
-          <Ionicons name="close-outline" size={25} color={Colors.light.navigationInactive} />
+          <Ionicons name="close-outline" size={25} color={Colors.light.onIcon} />
         )}
       />
       <ThemedButton
@@ -32,6 +32,7 @@ export function FooterActions({ title, onPress, disabled, loading, id }: FooterA
 
 const styles = StyleSheet.create({
   footer: {
+    zIndex: 100,
     position: 'absolute',
     width: '100%',
     maxWidth: 450,
@@ -55,11 +56,8 @@ const styles = StyleSheet.create({
   back: {
     width: 56,
     height: 56,
-    padding: 6,
-    gap: 6,
+    paddingHorizontal: 0,
     borderRadius: 50,
-    alignItems: 'stretch',
     backgroundColor: Colors.light.navigationBackground,
-    borderColor: Colors.light.background
   },
 });
