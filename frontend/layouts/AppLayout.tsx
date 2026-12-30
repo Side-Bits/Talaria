@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Colors } from '@/constants/Colors';
-import { BlurView } from 'expo-blur';
 import { Slot } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { globalStyles } from '@/constants/Global';
@@ -28,18 +27,6 @@ export function AppLayout({ footer }: { footer: ReactNode }) {
           backgroundColor: '#FFF',
         }}
       >
-        {/*{Platform.OS === "web" && (
-          <View
-            style={{
-              position: "absolute",
-              left: "10%",
-              width: "80%",
-              height: 10,
-              backgroundColor: "#f2ffeb92",
-            }}
-          />
-        )}*/}
-        {/*<View style={{ position: 'absolute', left: 0, bottom: 50, width: 50, height: 200, backgroundColor: "#e6e6e692" }} />*/}
         <View
           style={{
             flex: 1,
@@ -47,7 +34,6 @@ export function AppLayout({ footer }: { footer: ReactNode }) {
             backgroundColor: '#ffffff00',
           }}
         >
-          <BlurView intensity={999} pointerEvents="none" style={StyleSheet.absoluteFill} />
           <AppNavigator />
         </View>
       </View>
