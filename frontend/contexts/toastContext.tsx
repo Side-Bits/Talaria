@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   overlay: {
     position: 'absolute',
     alignItems: 'center',
-    zIndex: 1000,
+    zIndex: 100,
     elevation: 10,
   },
 });

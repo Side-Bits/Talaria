@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   label: {
-    zIndex: 9,
+    zIndex: 10,
     left: 12,
     top: -1,
     position: 'absolute',
