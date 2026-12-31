@@ -92,6 +92,23 @@ export function ActivitiesDetailsScreen() {
     }
   };
 
+  const travelStats = (
+    <View style={[globalStyles.gap, { width: '100%', marginBottom: 16, gap: 8 }]}>
+      <View style={styles.box}>
+        <ThemedText textMuted style={{ marginBottom: 4 }}>Activities</ThemedText>
+        <ThemedText type="bold" style={{ fontSize: 18 }}>
+          {activity.length}
+        </ThemedText>
+      </View>
+      {/*<View style={styles.box}>
+        <ThemedText textMuted style={{ marginBottom: 4 }}>Total price</ThemedText>
+        <ThemedText type="bold" style={{ fontSize: 18 }}>
+          0 USD
+        </ThemedText>
+      </View>*/}
+    </View>
+  );
+
   return (
     <View style={[globalStyles.left, { marginBottom: 64 }]}>
       <Header
@@ -133,6 +150,7 @@ export function ActivitiesDetailsScreen() {
               {travelDescription}
             </ThemedText>
           )}
+          {travelStats}
           {activity.length ? (
             uniqueDays.length > 1 && (
               <Tabs
@@ -185,4 +203,14 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     gap: 8,
   },
+  box: {
+    flex: 1,
+    flexDirection: 'column',
+    textAlign: 'left',
+    overflow: 'hidden',
+    maxWidth: 120,
+    borderRadius: 8,
+    padding: 8,
+    backgroundColor: '#FCFCFC'
+  }
 });
