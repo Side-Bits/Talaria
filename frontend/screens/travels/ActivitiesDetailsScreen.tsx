@@ -33,15 +33,16 @@ export function ActivitiesDetailsScreen() {
   const participants = participantsState.status === 'success' ? participantsState.data : {};
   const travelDate = travel ? formatTravelDates(travel.start_date, travel.end_date) : '';
   const activity = activitiesState.status === 'success' ? activitiesState.data : [];
-  
-  const travelDescription =
-    generateAnchors(travel?.description, () =>
-    showToast({
-      title: 'Error',
-      message: 'Could not open link',
-      variant: 'error',
-    }),
-  );
+
+  const travelDescription = travel?.description
+    ? generateAnchors(travel.description, () =>
+        showToast({
+          title: 'Error',
+          message: 'Could not open link',
+          variant: 'error',
+        }),
+      )
+    : null;
 
   const isLoading =
     activitiesState.status === 'loading' ||
@@ -127,8 +128,8 @@ export function ActivitiesDetailsScreen() {
               seeProfile={true}
             />
           </View>
-          {travel?.description && (
-            <ThemedText textMuted={true} style={styles.description}>
+          {travelDescription && (
+            <ThemedText style={styles.description} textMuted>
               {travelDescription}
             </ThemedText>
           )}
@@ -177,6 +178,7 @@ export function ActivitiesDetailsScreen() {
 const styles = StyleSheet.create({
   description: {
     marginBottom: 16,
+    width: '100%'
   },
   feedback: {
     width: '100%',
