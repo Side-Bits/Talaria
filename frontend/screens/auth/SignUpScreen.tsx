@@ -65,50 +65,49 @@ export function SignUpScreen() {
           <ThemedText type="title" style={styles.title}>
             Create Account
           </ThemedText>
-
           <FormInput
             control={control}
             trigger={trigger}
             label="Username"
+            maxLength={32}
             name="username"
             required
             leadingIcon={'person-outline'}
             disabled={isSubmitting}
           />
-
           <FormInput
             control={control}
             trigger={trigger}
             label="Email"
+            maxLength={254}
             type="email"
             name="email"
             required
             leadingIcon={'mail-outline'}
             disabled={isSubmitting}
           />
-
           <FormInput
             control={control}
             trigger={trigger}
             label="Password"
+            maxLength={255}
             name="password"
             type="password"
             required
             leadingIcon={'key-outline'}
             disabled={isSubmitting}
           />
-
           <FormInput
             control={control}
             trigger={trigger}
             label="Confirm Password"
+            maxLength={255}
             name="confirmPassword"
             type="password"
             required
             leadingIcon={'key-outline'}
             disabled={isSubmitting}
           />
-
           <View style={[globalStyles.gap, styles.terms]}>
             <ThemedCheckbox label="I agree to the" />
             <ThemedText type="link" onPress={() => router.push('/(auth)/terms')}>

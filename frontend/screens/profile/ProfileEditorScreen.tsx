@@ -153,6 +153,7 @@ export function ProfileEditorScreen() {
           name="name"
           type="text"
           label="Name"
+          maxLength={64}
           required
           disabled={isSubmitting}
         />
@@ -162,6 +163,7 @@ export function ProfileEditorScreen() {
           name="surname1"
           type="text"
           label="First surname"
+          maxLength={64}
           disabled={isSubmitting}
         />
         <FormInput
@@ -170,6 +172,7 @@ export function ProfileEditorScreen() {
           name="surname2"
           type="text"
           label="Second surname"
+          maxLength={64}
           disabled={isSubmitting}
         />
         <FormDate
