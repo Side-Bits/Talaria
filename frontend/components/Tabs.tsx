@@ -44,6 +44,7 @@ export function Tabs({ data, activeTab, onTabChange, scroll }: Props) {
       {scroll ? (
         <ScrollView
           horizontal
+          nestedScrollEnabled // Android
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsHorizontalScrollIndicator={false}
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
   },
   scrollTab: {
     flex: 0,
-    width: '24%',
+    width: 80,
     minWidth: 80,
   },
   text: {

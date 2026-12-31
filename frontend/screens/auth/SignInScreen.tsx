@@ -78,6 +78,7 @@ export function SignInScreen() {
               name="identifier"
               type="email"
               label="Email"
+              maxLength={254}
               leadingIcon={'mail-outline'}
               required
               disabled={isSubmitting}
@@ -88,6 +89,7 @@ export function SignInScreen() {
               name="password"
               type="password"
               label="Password"
+              maxLength={255}
               leadingIcon={'key-outline'}
               autoComplete="current-password"
               enterKeyHint="done"

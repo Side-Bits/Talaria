@@ -34,7 +34,18 @@ export function ActivityDetailsScreen() {
   const travelId = Array.isArray(travel_id) ? travel_id[0] : travel_id;
   const activityId = Array.isArray(activity_id) ? activity_id[0] : activity_id;
   const activityName = Array.isArray(name) ? name[0] : name;
-  const { state, retry } = useActivity(travelId, activityId);
+  const { state: activityState, retry } = useActivity(travelId, activityId);
+  const activity = activityState.status === 'success' ? activityState.data : undefined;
+  
+  const activityDescription = activity?.description
+    ? generateAnchors(activity.description, () =>
+        showToast({
+          title: 'Error',
+          message: 'Could not open link',
+          variant: 'error',
+        }),
+      )
+    : null;
 
   const handleActivity = async () => {
     if (!travelId || !activityId) return;
@@ -61,56 +72,52 @@ export function ActivityDetailsScreen() {
         }}
         label={activityName}
       />
-      {state.status === 'loading' ? (
+      {activityState.status === 'loading' ? (
         <View style={styles.feedback}>
           <ActivityIndicator color={Colors.light.primary} />
         </View>
-      ) : state.status === 'error' ? (
+      ) : activityState.status === 'error' ? (
         <ErrorCard
           title="We couldn't load the activity"
-          description={state.error.message}
+          description={activityState.error.message}
           image={require('../../assets/images/failed.png')}
           onPress={retry}
         />
       ) : (
         <>
           <View style={globalStyles.left}>
-            {state.data.id_category != null && state.data.id_category !== 0 && (
+            {activityState.data.id_category != null && activityState.data.id_category !== 0 && (
               <View style={[globalStyles.left, { alignItems: 'center', marginBottom: 16 }]}>
                 <IconCategory
                   size={80}
-                  image={categories.find((category) => category.id === state.data.id_category)?.image}
+                  image={categories.find((category) => category.id === activityState.data.id_category)?.image}
                 />
               </View>
             )}
-            <ThemedText style={styles.description} textMuted={true}>
-              {generateAnchors(state.data.description, () =>
-                showToast({
-                  title: 'Error',
-                  message: 'Could not open link',
-                  variant: 'error',
-                }),
-              )}
-            </ThemedText>
+            {activityDescription && (
+              <ThemedText style={styles.description} textMuted>
+                {activityDescription}
+              </ThemedText>
+            )}
             <ThemedText type="underlined">Information</ThemedText>
             <View style={[globalStyles.list, globalStyles.simpleContainer, { marginBottom: 8 }]}>
               <View style={[globalStyles.between, { marginBottom: 8 }]}>
                 <ThemedText type="small" textMuted={true}>Date</ThemedText>
                 <ThemedText type="small">
-                  {formatActivityDates(state.data.start_date, state.data.end_date)}
+                  {formatActivityDates(activityState.data.start_date, activityState.data.end_date)}
                 </ThemedText>
               </View>
               <View style={[globalStyles.between, { marginBottom: 8 }]}>
                 <ThemedText type="small" textMuted={true}>
                   Location
                 </ThemedText>
-                <ThemedText type="small">{state.data.location}</ThemedText>
+                <ThemedText type="small">{activityState.data.location}</ThemedText>
               </View>
               <View style={globalStyles.between}>
                 <ThemedText type="small" textMuted={true}>
                   Total price
                 </ThemedText>
-                <ThemedText type="small">{state.data.price}</ThemedText>
+                <ThemedText type="small">{activityState.data.price}</ThemedText>
               </View>
             </View>
             {/*<View style={{ width: '100%', marginBottom: 12 }}>
@@ -138,6 +145,7 @@ export function ActivityDetailsScreen() {
 const styles = StyleSheet.create({
   description: {
     marginBottom: 16,
+    width: '100%'
   },
   feedback: {
     width: '100%',

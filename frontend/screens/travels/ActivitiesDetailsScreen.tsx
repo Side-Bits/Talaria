@@ -33,15 +33,16 @@ export function ActivitiesDetailsScreen() {
   const participants = participantsState.status === 'success' ? participantsState.data : {};
   const travelDate = travel ? formatTravelDates(travel.start_date, travel.end_date) : '';
   const activity = activitiesState.status === 'success' ? activitiesState.data : [];
-  
-  const travelDescription =
-    generateAnchors(travel?.description, () =>
-    showToast({
-      title: 'Error',
-      message: 'Could not open link',
-      variant: 'error',
-    }),
-  );
+
+  const travelDescription = travel?.description
+    ? generateAnchors(travel.description, () =>
+        showToast({
+          title: 'Error',
+          message: 'Could not open link',
+          variant: 'error',
+        }),
+      )
+    : null;
 
   const isLoading =
     activitiesState.status === 'loading' ||
@@ -91,6 +92,23 @@ export function ActivitiesDetailsScreen() {
     }
   };
 
+  const travelStats = (
+    <View style={[globalStyles.gap, { width: '100%', marginBottom: 16, gap: 8 }]}>
+      <View style={styles.box}>
+        <ThemedText textMuted style={{ marginBottom: 4 }}>Activities</ThemedText>
+        <ThemedText type="bold" style={{ fontSize: 18 }}>
+          {activity.length}
+        </ThemedText>
+      </View>
+      {/*<View style={styles.box}>
+        <ThemedText textMuted style={{ marginBottom: 4 }}>Total price</ThemedText>
+        <ThemedText type="bold" style={{ fontSize: 18 }}>
+          0 USD
+        </ThemedText>
+      </View>*/}
+    </View>
+  );
+
   return (
     <View style={[globalStyles.left, { marginBottom: 64 }]}>
       <Header
@@ -127,11 +145,12 @@ export function ActivitiesDetailsScreen() {
               seeProfile={true}
             />
           </View>
-          {travel?.description && (
-            <ThemedText textMuted={true} style={styles.description}>
+          {travelDescription && (
+            <ThemedText style={styles.description} textMuted>
               {travelDescription}
             </ThemedText>
           )}
+          {travelStats}
           {activity.length ? (
             uniqueDays.length > 1 && (
               <Tabs
@@ -177,10 +196,21 @@ export function ActivitiesDetailsScreen() {
 const styles = StyleSheet.create({
   description: {
     marginBottom: 16,
+    width: '100%'
   },
   feedback: {
     width: '100%',
     paddingVertical: 16,
     gap: 8,
   },
+  box: {
+    flex: 1,
+    flexDirection: 'column',
+    textAlign: 'left',
+    overflow: 'hidden',
+    maxWidth: 120,
+    borderRadius: 8,
+    padding: 8,
+    backgroundColor: '#FCFCFC'
+  }
 });

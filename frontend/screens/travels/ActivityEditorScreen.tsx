@@ -91,6 +91,7 @@ export function ActivityEditorScreen() {
           name="name"
           type="text"
           label="Activity name"
+          maxLength={64}
           required
           disabled={isSubmitting}
         />
@@ -127,6 +128,7 @@ export function ActivityEditorScreen() {
           name="location"
           type="text"
           label="Location"
+          maxLength={64}
           disabled={isSubmitting}
         />
         <FormInput
@@ -135,6 +137,7 @@ export function ActivityEditorScreen() {
           name="description"
           type="text"
           label="Description"
+          maxLength={500}
           multiline
           numberOfLines={4}
           textAlignVertical="top"

@@ -147,6 +147,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
           name="name"
           type="text"
           label="Travel name"
+          maxLength={64}
           required
           disabled={isSubmitting}
         />
@@ -181,6 +182,7 @@ export function TravelEditorScreen({ travel_id }: { travel_id?: string }) {
           name="description"
           type="text"
           label="Description"
+          maxLength={500}
           multiline
           numberOfLines={4}
           textAlignVertical="top"
